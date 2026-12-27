@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LINEA | Arquitetura Brutalista & Conceito</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #0d0e12;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.4;
+        }
+        .arch-card {
+            background: rgba(13, 14, 18, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="canvas-bg"></div>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#0d0e12]/80 backdrop-blur-md border-b border-white/[0.05]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+            <div class="text-xl font-bold tracking-[0.3em] text-white">LINEA.</div>
+            <nav class="hidden md:flex items-center gap-12 text-xs uppercase tracking-[0.2em] font-medium text-gray-400">
+                <a href="#inicio" class="hover:text-white transition duration-300">Início</a>
+                <a href="#filosofia" class="hover:text-white transition duration-300">Filosofia</a>
+                <a href="#contato" class="hover:text-white transition duration-300">Contato</a>
+            </nav>
+            <a href="https://wa.me/5511999999999" target="_blank" class="px-6 py-3 bg-white text-black hover:bg-gray-200 transition duration-300 font-bold text-xs uppercase tracking-widest">
+                Iniciar Projeto
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- HERO -->
+        <section id="inicio" class="min-h-screen flex items-center pt-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-12 items-center w-full">
+                <div class="md:col-span-7 space-y-8">
+                    <span class="inline-block text-xs font-bold tracking-[0.3em] text-gray-400 uppercase">Projetos de Autor</span>
+                    <h1 class="text-5xl md:text-8xl font-bold tracking-tight leading-none">
+                        Geometria<br><span class="text-gray-500">Pura.</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg font-light leading-relaxed max-w-xl">
+                        Unindo concreto aparente, madeira e amplos painéis de vidro para construir residências que interagem simbioticamente com a paisagem natural.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#filosofia" class="px-8 py-4 bg-white text-black font-bold text-xs uppercase tracking-widest hover:bg-gray-300 transition duration-300">
+                            Ver Conceito
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <div class="relative p-2 border border-white/10 rounded-2xl overflow-hidden bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Arquitetura Minimalista" class="rounded-xl w-full object-cover aspect-[4/5]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FILOSOFIA -->
+        <section id="filosofia" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-6 order-2 md:order-1">
+                    <div class="relative p-2 border border-white/10 rounded-2xl overflow-hidden bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Interior Brutalista" class="rounded-xl w-full object-cover aspect-[4/3]">
+                    </div>
+                </div>
+                <div class="md:col-span-6 order-1 md:order-2 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-gray-400 uppercase">A Filosofia</span>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Luz natural como material.</h2>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Nossos projetos utilizam aberturas zenitais e orientação solar calculada eletronicamente para que a luz mude a atmosfera dos ambientes ao longo do dia.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="py-32 px-6 md:px-12 border-t border-white/[0.05] bg-[#090a0d]">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-5 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-gray-400 uppercase">Contato</span>
+                    <h2 class="text-4xl font-bold">Inicie sua Jornada</h2>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Projetamos de forma exclusiva em todo o território nacional. Agende uma conferência inicial.
+                    </p>
+                    <div class="space-y-4 text-sm text-gray-300 font-light">
+                        <p>📍 Av. Rebouças, 1200 - Pinheiros, São Paulo - SP</p>
+                        <p>✉️ studio@linea.archi</p>
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <form class="arch-card p-10 rounded-2xl space-y-6">
+                        <input type="text" placeholder="Nome Completo" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-white focus:outline-none transition text-white">
+                        <input type="email" placeholder="Endereço de E-mail" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-white focus:outline-none transition text-white">
+                        <textarea placeholder="Seu Projeto" rows="4" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-white focus:outline-none transition text-white"></textarea>
+                        <button type="submit" class="px-8 py-4 bg-white hover:bg-gray-200 text-black font-bold rounded-xl transition w-full text-center uppercase tracking-widest text-xs">
+                            Agendar Reunião Técnica
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25d366] text-white px-6 py-3.5 rounded-full shadow-2xl transition duration-300 transform hover:scale-105 flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
+        WhatsApp 💬
+    </a>
+
+    <script>
+        const container = document.getElementById('canvas-bg');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        const geometry = new THREE.BoxGeometry(1.4, 1.4, 1.4, 4, 4, 4);
+        const material = new THREE.MeshBasicMaterial({
+            color: 0xffffff,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.12
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        function setResponsivePosition() {
+            if (window.innerWidth < 768) {
+                mesh.position.set(0, 0, -1);
+                mesh.scale.set(0.7, 0.7, 0.7);
+            } else {
+                mesh.position.set(1.5, 0, 0);
+                mesh.scale.set(1, 1, 1);
+            }
+        }
+        setResponsivePosition();
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            mesh.rotation.y = scrollY * 0.0015;
+            mesh.rotation.x = scrollY * 0.0005;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            mesh.rotation.y += 0.001;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            setResponsivePosition();
+        });
+    </script>
+</body>
+</html>

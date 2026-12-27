@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUMINA | Medicina Estética & Skin Care</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8f5;
+            color: #2c2523;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+        .editorial-card {
+            background: rgba(250, 248, 245, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(205, 162, 145, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="canvas-bg"></div>
+
+    <!-- HEADER -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#faf8f5]/80 backdrop-blur-md border-b border-[#2c2523]/[0.05]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+            <div class="text-xl font-bold tracking-[0.25em] text-[#2c2523]">LUMINA</div>
+            <nav class="hidden md:flex items-center gap-12 text-xs uppercase tracking-[0.2em] font-medium text-gray-500">
+                <a href="#inicio" class="hover:text-[#cda291] transition duration-300">Início</a>
+                <a href="#tratamentos" class="hover:text-[#cda291] transition duration-300">Tratamentos</a>
+                <a href="#contato" class="hover:text-[#cda291] transition duration-300">Contato</a>
+            </nav>
+            <a href="https://wa.me/5511999999999" target="_blank" class="px-6 py-3 rounded-full bg-[#2c2523] text-white hover:bg-[#cda291] transition duration-300 font-bold text-xs uppercase tracking-widest">
+                Agendar Consulta
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+
+        <!-- HERO -->
+        <section id="inicio" class="min-h-screen flex items-center pt-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-12 items-center w-full">
+                <div class="md:col-span-7 space-y-8">
+                    <span class="inline-block text-xs font-bold tracking-[0.3em] text-[#cda291] uppercase">Medicina de Alta Performance</span>
+                    <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-none text-[#2c2523]">
+                        Sua pele,<br><span class="italic text-[#cda291]">reimaginada.</span>
+                    </h1>
+                    <p class="text-gray-600 text-lg font-light leading-relaxed max-w-xl">
+                        Harmonização facial avançada, tecnologia de laser fracionado e protocolos de skincare celular desenvolvidos sob medida por especialistas.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#tratamentos" class="px-8 py-4 bg-[#cda291] text-white font-bold text-xs uppercase tracking-widest hover:bg-[#2c2523] transition duration-300">
+                            Nossos Tratamentos
+                        </a>
+                    </div>
+                </div>
+                <div class="md:col-span-5">
+                    <div class="relative p-2 border border-black/5 rounded-2xl overflow-hidden bg-white/50">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Dermatologia" class="rounded-xl w-full object-cover aspect-[4/5]">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRATAMENTOS -->
+        <section id="tratamentos" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-6 order-2 md:order-1">
+                    <div class="relative p-2 border border-black/5 rounded-2xl overflow-hidden bg-white/50">
+                        <img src="https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?auto=format&fit=crop&w=800&q=80" alt="Procedimento Estético" class="rounded-xl w-full object-cover aspect-[4/3]">
+                    </div>
+                </div>
+                <div class="md:col-span-6 order-1 md:order-2 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-[#cda291] uppercase">Protocolos Clínicos</span>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">O Ultraformer MPT</h2>
+                    <p class="text-gray-600 font-light leading-relaxed">
+                        Lifting facial e corporal sem cortes utilizando tecnologia de ultrassom focado e linear para resultados incrivelmente rápidos e naturais.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato" class="py-32 px-6 md:px-12 border-t border-black/[0.05] bg-[#f5f1ec]">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-5 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-[#cda291] uppercase">Agendamento</span>
+                    <h2 class="text-4xl font-bold text-[#2c2523]">Reserve sua Avaliação</h2>
+                    <p class="text-gray-600 font-light leading-relaxed">
+                        Inicie sua jornada para uma pele mais radiante e jovem com nossa equipe de especialistas.
+                    </p>
+                    <div class="space-y-4 text-sm text-[#2c2523] font-light">
+                        <p>📍 Av. Brig. Luís Antônio, 2500 - Jardim Paulista, São Paulo - SP</p>
+                        <p>📞 +55 (11) 99999-9999</p>
+                    </div>
+                </div>
+                <div class="md:col-span-7">
+                    <form class="editorial-card p-10 rounded-2xl space-y-6 shadow-xl shadow-black/[0.02]">
+                        <input type="text" placeholder="Seu Nome Completo" class="w-full px-6 py-4 bg-white border border-gray-200 rounded-xl focus:border-[#cda291] focus:outline-none transition">
+                        <input type="email" placeholder="Endereço de E-mail" class="w-full px-6 py-4 bg-white border border-gray-200 rounded-xl focus:border-[#cda291] focus:outline-none transition">
+                        <textarea placeholder="Sua Mensagem" rows="4" class="w-full px-6 py-4 bg-white border border-gray-200 rounded-xl focus:border-[#cda291] focus:outline-none transition"></textarea>
+                        <button type="submit" class="px-8 py-4 bg-[#2c2523] hover:bg-[#cda291] text-white font-bold rounded-xl transition w-full text-center uppercase tracking-wider text-xs">
+                            Solicitar Atendimento
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25d366] text-white px-6 py-3.5 rounded-full shadow-2xl transition duration-300 transform hover:scale-105 flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
+        WhatsApp 💬
+    </a>
+
+    <script>
+        const container = document.getElementById('canvas-bg');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        // Escultura orgânica sutil
+        const geometry = new THREE.TorusKnotGeometry(0.7, 0.22, 100, 16);
+        const material = new THREE.MeshStandardMaterial({
+            color: 0xcda291,
+            roughness: 0.4,
+            metalness: 0.1
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.8);
+        dirLight.position.set(5, 5, 5);
+        scene.add(dirLight);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        function setResponsivePosition() {
+            if (window.innerWidth < 768) {
+                mesh.position.set(0, 0, -1);
+                mesh.scale.set(0.6, 0.6, 0.6);
+            } else {
+                mesh.position.set(1.5, 0, 0);
+                mesh.scale.set(1, 1, 1);
+            }
+        }
+        setResponsivePosition();
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            mesh.rotation.y = scrollY * 0.0015;
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+            mesh.rotation.x += 0.002;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            setResponsivePosition();
+        });
+    </script>
+</body>
+</html>

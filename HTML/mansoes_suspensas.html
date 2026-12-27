@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AETHER | Mansões Suspensas & Penthouses</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #08080a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-luxury {
+            font-family: 'Cinzel', serif;
+        }
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .editorial-card {
+            background: rgba(15, 15, 20, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(212, 175, 55, 0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Fundo 3D Abstrato e Sutil (Não atrapalha a leitura) -->
+    <div id="canvas-bg"></div>
+
+    <!-- HEADER / NAVEGAÇÃO PREMIUM -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#08080a]/80 backdrop-blur-md border-b border-white/[0.05]">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
+            <div class="text-xl font-bold tracking-[0.3em] text-[#d4af37]">
+                AETHER<span class="text-white">.</span>
+            </div>
+            <nav class="hidden md:flex items-center gap-12 text-xs uppercase tracking-[0.2em] font-medium text-gray-400">
+                <a href="#inicio" class="hover:text-[#d4af37] transition duration-300">Início</a>
+                <a href="#arquitetura" class="hover:text-[#d4af37] transition duration-300">Arquitetura</a>
+                <a href="#contato" class="hover:text-[#d4af37] transition duration-300">Private Advisor</a>
+            </nav>
+            <a href="https://wa.me/5511999999999" target="_blank" class="px-6 py-3 rounded-full border border-[#d4af37] text-[#d4af37] hover:bg-[#d4af37] hover:text-black transition duration-300 font-bold text-xs uppercase tracking-widest">
+                Agendar Visita
+            </a>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL (Z-INDEX SUPERIOR AO 3D) -->
+    <main class="relative z-10">
+
+        <!-- SEÇÃO 1: HERO (IMPACTO VISUAL) -->
+        <section id="inicio" class="min-h-screen flex items-center pt-24 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-12 items-center w-full">
+                <!-- Textos -->
+                <div class="md:col-span-7 space-y-8">
+                    <span class="inline-block text-xs font-bold tracking-[0.3em] text-[#d4af37] uppercase">
+                        COLEÇÃO DE ALTO PADRÃO • SÃO PAULO
+                    </span>
+                    <h1 class="text-5xl md:text-8xl font-bold tracking-tight leading-none">
+                        MOLDADO<br>PELA <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] to-amber-200">LUZ</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg font-light leading-relaxed max-w-xl">
+                        Mansões suspensas de 450m² a 900m² com vista permanente e privacidade absoluta. Um marco arquitetônico contemporâneo na região mais nobre.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#arquitetura" class="px-8 py-4 bg-[#d4af37] text-black font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-black transition duration-300">
+                            Explorar Detalhes
+                        </a>
+                    </div>
+                </div>
+                <!-- Imagem Principal -->
+                <div class="md:col-span-5">
+                    <div class="relative p-2 border border-white/10 rounded-2xl overflow-hidden bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Fachada Aether" class="rounded-xl w-full object-cover aspect-[4/5] hover:scale-105 transition duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: ARQUITETURA E ESPAÇO -->
+        <section id="arquitetura" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <!-- Imagem Secundária -->
+                <div class="md:col-span-6 order-2 md:order-1">
+                    <div class="relative p-2 border border-white/10 rounded-2xl overflow-hidden bg-white/5">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Design de Interiores" class="rounded-xl w-full object-cover aspect-[4/3]">
+                    </div>
+                </div>
+                <!-- Textos -->
+                <div class="md:col-span-6 order-1 md:order-2 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-[#d4af37] uppercase">Encontros Exclusivos</span>
+                    <h2 class="text-4xl md:text-6xl font-bold tracking-tight">Onde a sofisticação se torna morada.</h2>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Apartamentos desenhados por renomados arquitetos internacionais, combinando mármore italiano, automação residencial total e segurança de nível militar invisível.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 pt-4">
+                        <div class="border-l border-[#d4af37] pl-4">
+                            <h4 class="text-2xl font-bold">450m²</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Área Mínima</p>
+                        </div>
+                        <div class="border-l border-[#d4af37] pl-4">
+                            <h4 class="text-2xl font-bold">5 Suítes</h4>
+                            <p class="text-xs text-gray-500 uppercase tracking-widest mt-1">Conforto Absoluto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: ADVISOR & CONTATO -->
+        <section id="contato" class="py-32 px-6 md:px-12 border-t border-white/[0.05] bg-[#0c0c0f]">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
+                <!-- Informações e Redes -->
+                <div class="md:col-span-5 space-y-8">
+                    <span class="text-xs font-bold tracking-[0.3em] text-[#d4af37] uppercase">Private Service</span>
+                    <h2 class="text-4xl font-bold">Solicite Atendimento Individual</h2>
+                    <p class="text-gray-400 font-light leading-relaxed">
+                        Nossos Advisors estão disponíveis para apresentar as opções de plantas e unidades remanescentes de forma confidencial.
+                    </p>
+                    <div class="space-y-4 text-sm text-gray-300 font-light">
+                        <p class="flex items-center gap-3">📍 Av. Faria Lima, 4500 - Itaim Bibi, São Paulo - SP</p>
+                        <p class="flex items-center gap-3">📞 <a href="tel:+5511999999999" class="hover:text-[#d4af37] transition">+55 (11) 99999-9999</a></p>
+                        <p class="flex items-center gap-3">✉️ <a href="mailto:contato@aetherluxo.com" class="hover:text-[#d4af37] transition">advisor@aether.com.br</a></p>
+                    </div>
+                    <!-- Redes Sociais Minimalistas -->
+                    <div class="flex gap-4 pt-4">
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#d4af37] hover:text-black transition duration-300 text-xs">IG</a>
+                        <a href="#" class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-[#d4af37] hover:text-black transition duration-300 text-xs">LN</a>
+                    </div>
+                </div>
+                <!-- Formulário de Conversão -->
+                <div class="md:col-span-7">
+                    <form class="editorial-card p-10 rounded-2xl space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <input type="text" placeholder="Seu Nome Completo" class="w-full px-6 py-4 bg-white/[0.02] border border-white/10 rounded-xl focus:border-[#d4af37] focus:outline-none transition text-white">
+                            <input type="email" placeholder="Endereço de E-mail" class="w-full px-6 py-4 bg-white/[0.02] border border-white/10 rounded-xl focus:border-[#d4af37] focus:outline-none transition text-white">
+                        </div>
+                        <textarea placeholder="Como gostaria de ser contatado e detalhes do seu interesse" rows="4" class="w-full px-6 py-4 bg-white/[0.02] border border-white/10 rounded-xl focus:border-[#d4af37] focus:outline-none transition text-white"></textarea>
+                        <button type="submit" class="px-8 py-4 bg-[#d4af37] hover:bg-white text-black font-bold rounded-xl transition w-full text-center tracking-widest text-xs uppercase">
+                            Iniciar Contato Exclusivo
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BOTÃO DO WHATSAPP PREMIUM -->
+    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25d366] hover:bg-[#128c7e] text-white px-6 py-3.5 rounded-full shadow-2xl transition duration-300 transform hover:scale-105 flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
+        <span>Falar no WhatsApp 💬</span>
+    </a>
+
+    <!-- ENGINE THREE.JS (SUTIL & ARQUITETÔNICO) -->
+    <script>
+        const container = document.getElementById('canvas-bg');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        // Monolito Arquitetônico 3D Abstrato (Elegante)
+        const geometry = new THREE.CylinderGeometry(0.7, 0.7, 2.8, 3, 1);
+        const material = new THREE.MeshStandardMaterial({
+            color: 0xd4af37,
+            roughness: 0.2,
+            metalness: 0.9,
+            wireframe: true
+        });
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        // Iluminação
+        const dirLight = new THREE.DirectionalLight(0xffffff, 2);
+        dirLight.position.set(5, 5, 5);
+        scene.add(dirLight);
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+        scene.add(ambientLight);
+
+        // Posição no Desktop vs Celular para não sobrepor textos
+        function setResponsivePosition() {
+            if (window.innerWidth < 768) {
+                mesh.position.set(0, 0, -1);
+                mesh.scale.set(0.7, 0.7, 0.7);
+            } else {
+                mesh.position.set(1.5, 0, 0);
+                mesh.scale.set(1, 1, 1);
+            }
+        }
+        setResponsivePosition();
+
+        // Rotação sutil no Scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            mesh.rotation.y = scrollY * 0.0015;
+            mesh.rotation.x = scrollY * 0.0005;
+        });
+
+        // Loop de Renderização
+        function animate() {
+            requestAnimationFrame(animate);
+            mesh.rotation.y += 0.001; // rotação contínua sutil
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Redimensionamento Inteligente
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            setResponsivePosition();
+        });
+    </script>
+</body>
+</html>
