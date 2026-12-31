@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatuador / Piercer — Traço e Higiene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================
+     TOKENS — EDITE AQUI (cores do nicho)
+     ========================================== */
+  :root {
+    --cor-fundo: #080808;
+    --cor-texto: #f0f0f0;
+    --cor-texto-suave: #a9a9a9;
+    --cor-acento: #b91c1c;
+    --cor-acento-escuro: #7f1d1d;
+    --cor-acento-claro: #f43f5e;
+    --cor-borda: #1f1f1f;
+    --cor-fundo-card: #111111;
+    --cor-sombra: rgba(185, 28, 28, 0.15);
+    --fonte-titulos: 'Oswald', sans-serif;
+    --fonte-corpo: 'Source Sans 3', sans-serif;
+    --tam-hero: clamp(3rem, 8vw, 5.5rem);
+    --tam-sub: clamp(1.25rem, 2.5vw, 1.75rem);
+    --espacamento: clamp(2rem, 5vw, 4.5rem);
+    --raio: 10px;
+    --transicao: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Animações de entrada */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px var(--cor-sombra); }
+    50% { box-shadow: 0 0 40px var(--cor-sombra); }
+  }
+  .reveal { opacity: 0; transform: translateY(40px); transition: var(--transicao); }
+  .reveal.visivel { opacity: 1; transform: translateY(0); }
+
+  /* Tipografia */
+  h1, h2, h3, .eyebrow {
+    font-family: var(--fonte-titulos);
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: var(--tam-hero); line-height: 1.05; }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.15; margin-bottom: 1rem; }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+  p { max-width: 64ch; margin-bottom: 1.25rem; }
+  .eyebrow {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    color: var(--cor-acento);
+    margin-bottom: 1rem;
+    font-weight: 600;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  section { padding: var(--espacamento) 0; position: relative; }
+  .grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* Elemento decorativo */
+  .decor-blob {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(185, 28, 28, 0.08) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(40px);
+  }
+  .decor-blob-1 { top: -150px; left: -150px; }
+  .decor-blob-2 { bottom: -150px; right: -150px; background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 60%); }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(8, 8, 8, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cor-borda);
+    z-index: 100;
+  }
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .logo { font-family: var(--fonte-titulos); font-size: 1.75rem; font-weight: 700; text-decoration: none; color: var(--cor-texto); letter-spacing: -0.03em; }
+  .logo:hover { color: var(--cor-acento); }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav a { text-decoration: none; color: var(--cor-texto-suave); font-size: 0.95rem; font-family: var(--fonte-titulos); font-weight: 500; transition: var(--transicao); }
+  nav a:hover, nav a:focus { color: var(--cor-acento); outline: 2px solid var(--cor-acento); outline-offset: 4px; border-radius: 3px; }
+  .menu-btn { display: none; background: none; border: none; color: var(--cor-texto); font-size: 1.75rem; cursor: pointer; }
+
+  /* Herói */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--espacamento) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(185, 28, 28, 0.12) 0%, transparent 55%);
+    z-index: 0;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero .eyebrow { display: inline-block; padding: 0.5rem 1rem; background: rgba(185, 28, 28, 0.15); border: 1px solid rgba(185, 28, 28, 0.3); border-radius: 4px; margin-bottom: 1.25rem; }
+  .hero h1 { max-width: 70ch; margin-bottom: 1.25rem; }
+  .hero p { max-width: 56ch; opacity: 0.85; margin-bottom: 2rem; font-size: 1.15rem; }
+  .hero .botoes { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 2rem;
+    border: none;
+    border-radius: var(--raio);
+    font-family: var(--fonte-titulos);
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .btn-whatsapp {
+    background: var(--cor-acento);
+    color: #ffffff;
+    box-shadow: 0 4px 15px var(--cor-sombra);
+  }
+  .btn-whatsapp:hover:not(:disabled) { background: var(--cor-acento-claro); transform: translateY(-3px); box-shadow: 0 8px 25px var(--cor-sombra); }
+  .btn-whatsapp:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-outline {
+    background: transparent;
+    color: var(--cor-texto);
+    border: 1px solid var(--cor-borda);
+  }
+  .btn-outline:hover { border-color: var(--cor-acento); color: var(--cor-acento); transform: translateY(-2px); }
+
+  /* Galeria */
+  .galeria { position: relative; }
+  .galeria h2 { text-align: center; }
+  .galeria-intro { text-align: center; max-width: 60ch; margin: 0 auto 3rem; opacity: 0.85; }
+  .filtros { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .filtro-btn {
+    background: transparent;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .filtro-btn.ativo, .filtro-btn:hover {
+    background: var(--cor-acento);
+    border-color: var(--cor-acento);
+    color: #ffffff;
+  }
+  .filtro-btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .galeria-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .card-imagem {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .card-imagem::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.4) 100%);
+    z-index: 1;
+    transition: var(--transicao);
+  }
+  .card-imagem img { width: 100%; height: 100%; object-fit: cover; display: block; transition: var(--transicao); }
+  .card-imagem:hover { border-color: var(--cor-acento); transform: translateY(-8px); box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+  .card-imagem:hover img { transform: scale(1.05); }
+  .card-imagem:hover::before { background: linear-gradient(to bottom, transparent 0%, rgba(185, 28, 28, 0.3) 100%); }
+  .card-imagem:focus-within { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .categoria { position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.75); color: #fff; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 0.8rem; font-family: var(--fonte-titulos); z-index: 2; }
+  .card-imagem:hover .categoria { background: var(--cor-acento); }
+
+  /* Sobre */
+  .sobre { background: var(--cor-fundo-card); }
+  .sobre-grid { display: grid; gap: 4rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  @media (max-width: 768px) { .sobre-grid { grid-template-columns: 1fr; } }
+  .sobre img { width: 100%; border-radius: var(--raio); border: 1px solid var(--cor-borda); display: block; transition: var(--transicao); }
+  .sobre img:hover { transform: scale(1.02); }
+  .sobre-conteudo h2 { text-align: left; }
+
+  /* Depoimentos */
+  .depoimentos { background: #050505; }
+  .depoimentos h2 { text-align: center; }
+  .depoimentos .grid { max-width: 900px; margin: 0 auto; }
+  .depoimento {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 2rem;
+    background: var(--cor-fundo-card);
+    transition: var(--transicao);
+  }
+  .depoimento:hover { border-color: var(--cor-acento); transform: translateY(-4px); }
+  .depoimento p { font-style: italic; opacity: 0.95; }
+  .depoimento .autor { margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; color: var(--cor-acento); font-family: var(--fonte-titulos); }
+
+  /* FAQ / Cuidados */
+  .faq { background: var(--cor-fundo-card); }
+  .faq h2 { text-align: center; }
+  .faq-grid { max-width: 720px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--cor-borda); padding: 1.25rem 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-pergunta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--fonte-titulos);
+    font-size: 1.1rem;
+    background: none;
+    border: none;
+    color: var(--cor-texto);
+    text-align: left;
+    width: 100%;
+    padding: 0;
+    transition: var(--transicao);
+  }
+  .faq-pergunta:hover { color: var(--cor-acento); }
+  .faq-pergunta:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; border-radius: 4px; }
+  .faq-resposta { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease, opacity 0.4s ease; margin-top: 0.75rem; color: var(--cor-texto-suave); line-height: 1.6; }
+  .faq-item.aberta .faq-resposta { max-height: 500px; opacity: 1; }
+
+  /* Contato / Formulário */
+  .contato { background: linear-gradient(135deg, var(--cor-acento-escuro) 0%, var(--cor-fundo) 100%); }
+  .contato h2 { color: #ffffff; text-align: center; }
+  .contato .grid { display: grid; gap: 3.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 768px) { .contato .grid { grid-template-columns: 1fr; } }
+  .form-orcamento { background: var(--cor-fundo-card); color: var(--cor-texto); padding: 2.5rem; border-radius: var(--raio); border: 1px solid var(--cor-borda); }
+  .form-orcamento label { display: block; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--cor-texto-suave); }
+  .form-orcamento input, .form-orcamento select, .form-orcamento textarea {
+    width: 100%;
+    padding: 0.85rem;
+    margin-bottom: 1.1rem;
+    background: #0a0a0a;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    border-radius: 6px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    transition: var(--transicao);
+  }
+  .form-orcamento input:focus, .form-orcamento select:focus, .form-orcamento textarea:focus { outline: 2px solid var(--cor-acento); border-color: var(--cor-acento); }
+  .form-orcamento .btn { width: 100%; justify-content: center; background: var(--cor-acento); color: #ffffff; }
+  .contato-info h3 { color: #ffffff; }
+  .contato-info p { color: var(--cor-texto-suave); max-width: 56ch; }
+
+  /* WhatsApp flutuante */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    animation: pulseGlow 3s infinite;
+  }
+  .whatsapp-float .btn {
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    padding: 1.1rem 2rem;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    border-radius: 50px;
+  }
+  .whatsapp-float .btn:hover:not(:disabled) { background: #1ebe57; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5); }
+  .whatsapp-float .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .whatsapp-float span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+    text-align: center;
+  }
+
+  /* Rodapé */
+  footer {
+    border-top: 1px solid var(--cor-borda);
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { position: fixed; inset: 72px 0 0 0; background: var(--cor-fundo); flex-direction: column; padding: 2rem; border-bottom: 1px solid var(--cor-borda); transform: translateX(100%); transition: transform 0.3s ease; z-index: 40; }
+    nav.aberto { transform: translateX(0); }
+    nav ul { flex-direction: column; gap: 1.5rem; }
+    .menu-btn { display: block; }
+    .hero { min-height: 70vh; padding: 5rem 0 2rem; align-items: center; text-align: center; }
+    .hero .botoes { justify-content: center; }
+    .hero h1 { font-size: 2.75rem; text-align: center; }
+    .hero p { text-align: center; }
+    section { padding: 3.5rem 0; }
+    .sobre-grid { gap: 2.5rem; }
+    .whatsapp-float { bottom: 1rem; right: 1rem; }
+    .whatsapp-float .btn { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+    .whatsapp-float span { display: none; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo" aria-label="Início">Tatuador / Piercer</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#galeria">Galeria</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">Cuidados</a></li>
+        <li><a href="#contato">Orçamento</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="decor-blob decor-blob-1"></div>
+    <div class="decor-blob decor-blob-2"></div>
+    <span class="eyebrow reveal">Estúdio de tatuagem e piercing</span>
+    <h1 class="reveal" style="transition-delay: 0.1s;">Traço preciso. Higiene cirúrgica.</h1>
+    <p class="reveal" style="transition-delay: 0.2s;">Tatuagem é marca para a vida. Antes de marcar, o cliente precisa confiar no traço e na higiene. Veja os estilos, leia os cuidados e fale direto pelo WhatsApp.</p>
+    <div class="botoes reveal" style="transition-delay: 0.3s;">
+      <a href="https://wa.me/5511999999999?text=Oi,%20gostaria%20de%20um%20or%C3%A7amento%20de%20tatuagem." class="btn btn-whatsapp" id="btnHeroWhats">Falar pelo WhatsApp</a>
+      <a href="#galeria" class="btn btn-outline">Ver galeria</a>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="container">
+    <h2 class="reveal">Estilos de tatuagem</h2>
+    <p class="galeria-intro reveal">Trabalho com três estilos principais. Escolha abaixo para filtrar os trabalhos.</p>
+    <div class="filtros reveal">
+      <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+      <button class="filtro-btn" data-filtro="fineline">Fineline</button>
+      <button class="filtro-btn" data-filtro="oldschool">Old School</button>
+      <button class="filtro-btn" data-filtro="realismo">Realismo</button>
+    </div>
+    <div class="galeria-grid" id="galeriaGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid reveal">
+      <div class="sobre-conteudo">
+        <h2>Sobre o estúdio</h2>
+        <p>Agulhas descartáveis, luvas estéreis e estação de trabalho higienizada entre cada cliente. O traço é desenhado à mão, com atenção à anatomia e à durabilidade da tinta na pele.</p>
+        <p>Fineline para detalhes delicados, old school para traços fortes e realismo para retratos e cenas complexas. Cada estilo tem sua técnica, mas o compromisso com a higiene é o mesmo para todos.</p>
+      </div>
+      <div>
+        <img src="img/tatuador-sobre.jpg" alt="Estúdio de tatuagem" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="container">
+    <h2 class="reveal">O que dizem os clientes</h2>
+    <div class="grid" id="depoimentosGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="reveal">Cuidados pós-tatuagem</h2>
+    <div class="faq-grid" id="faqGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="container">
+    <h2 class="reveal">Orçamento</h2>
+    <div class="grid">
+      <div class="contato-info reveal">
+        <h3>Envie sua ideia</h3>
+        <p>Desenho, tamanho aproximado e região do corpo. Respondo pelo WhatsApp com previsão de valor e datas disponíveis.</p>
+        <p style="margin-top:1.5rem;"><strong>WhatsApp:</strong> <a href="https://wa.me/5511999999999" style="color:var(--cor-acento-claro); text-decoration:none;">(11) 99999-9999</a></p>
+        <p><strong>Local:</strong> São Paulo, SP</p>
+      </div>
+      <div class="form-orcamento reveal">
+        <form id="formOrcamento" novalidate>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required placeholder="Seu nome">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" required placeholder="(11) 99999-9999">
+          <label for="estilo">Estilo desejado</label>
+          <select id="estilo">
+            <option value="fineline">Fineline</option>
+            <option value="oldschool">Old School</option>
+            <option value="realismo">Realismo</option>
+            <option value="outro">Outro</option>
+          </select>
+          <label for="descricao">Descreva sua ideia e tamanho</label>
+          <textarea id="descricao" rows="4" required placeholder="Ex: florzinha fineline no pulso, cerca de 3 cm"></textarea>
+          <button type="submit" class="btn btn-whatsapp">Enviar orçamento pelo WhatsApp</button>
+        </form>
+        <p id="msgSucesso" style="margin-top:1rem; color:var(--cor-acento-claro); font-weight:600; display:none;">Link do WhatsApp aberto com sua mensagem!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Tatuador / Piercer — São Paulo, SP. Traço e higiene em primeiro lugar.</p>
+  </div>
+</footer>
+
+<div class="whatsapp-float">
+  <a href="https://wa.me/5511999999999?text=Oi,%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." class="btn btn-whatsapp" id="btnFloatWhats" title="Falar pelo WhatsApp">💬</a>
+  <span>WhatsApp</span>
+</div>
+
+<script>
+// ==========================================
+// EDITE AQUI — CONFIG do cliente
+// ==========================================
+const CONFIG = {
+  nome: "Estúdio Traço Fino",
+  profissao: "Tatuador / Piercer",
+  localizacao: "São Paulo, SP",
+  whatsapp: "5511999999999",
+  cores: {
+    fundo: "#080808",
+    texto: "#f0f0f0",
+    acento: "#b91c1c",
+  },
+  imagens: {
+    hero: "img/tatuador-hero.jpg",
+    galeria: [
+      { src: "img/tatuador-galeria.jpg", cat: "fineline", alt: "Tatuagem fineline" },
+      { src: "img/tat-gal-2.jpg", cat: "oldschool", alt: "Tatuagem old school" },
+      { src: "img/tat-gal-3.jpg", cat: "realismo", alt: "Tatuagem realismo" },
+      { src: "img/tat-gal-4.jpg", cat: "fineline", alt: "Tatuagem fineline 2" },
+      { src: "img/tat-gal-5.jpg", cat: "realismo", alt: "Tatuagem realismo 2" },
+      { src: "img/tat-gal-6.jpg", cat: "oldschool", alt: "Tatuagem old school 2" },
+    ],
+  },
+  textoHeroi: "Traço preciso. Higiene cirúrgica.",
+  sobre: "Agulhas descartáveis, luvas estéreis e estação de trabalho higienizada entre cada cliente. O traço é desenhado à mão, com atenção à anatomia e à durabilidade da tinta na pele.",
+  depoimentos: [
+    { autor: "Maria S.", texto: "Estúdio impecável, traço delicado e super higiênico. Recomendo de olhos fechados." },
+    { autor: "João P.", texto: "Atendimento excelente e o desenho ficou exatamente como imaginei." },
+  ],
+  faq: [
+    { pergunta: "Quanto tempo leva para cicatrizar?", resposta: "De 2 a 4 semanas, dependendo do tamanho e da região do corpo." },
+    { pergunta: "Posso tatuar sobre qualquer pele?", resposta: "Sim. Avaliamos cada caso na conversa pelo WhatsApp antes de agendar." },
+    { pergunta: "Quanto custa uma tatuagem?", resposta: "O preço varia conforme tamanho, estilo e região. Envie sua ideia pelo formulário para receber um orçamento." },
+  ],
+};
+// ==========================================
+// FIM DA EDIÇÃO DO CLIENTE
+// ==========================================
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function formatarTel(v) {
+  return v.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{4})$/, '$1-$2');
+}
+
+const inputTel = $('#whatsapp');
+if (inputTel) {
+  inputTel.addEventListener('input', (e) => {
+    e.target.value = formatarTel(e.target.value);
+  });
+}
+
+function renderGaleria(filtro = 'todos') {
+  const galeriaGrid = $('#galeriaGrid');
+  galeriaGrid.innerHTML = CONFIG.imagens.galeria
+    .filter(img => filtro === 'todos' || img.cat === filtro)
+    .map((img, i) => `
+      <div class="card-imagem reveal" tabindex="0" role="button" aria-label="${img.alt}" style="transition-delay: ${i * 0.08}s">
+        <img src="${img.src}" alt="${img.alt}" loading="lazy">
+        <div class="categoria">${img.cat.charAt(0).toUpperCase() + img.cat.slice(1)}</div>
+      </div>
+    `).join('');
+}
+
+const filtros = $$('.filtro-btn');
+filtros.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filtros.forEach(b => b.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    renderGaleria(btn.dataset.filtro);
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') btn.click();
+  });
+});
+
+if ($('#galeriaGrid')) renderGaleria();
+
+const depoimentosGrid = $('#depoimentosGrid');
+if (depoimentosGrid) {
+  depoimentosGrid.innerHTML = CONFIG.depoimentos.map(d => `
+    <div class="depoimento reveal">
+      <p>“${d.texto}”</p>
+      <div class="autor">— ${d.autor}</div>
+    </div>
+  `).join('');
+}
+
+const faqGrid = $('#faqGrid');
+if (faqGrid) {
+  faqGrid.innerHTML = CONFIG.faq.map((item, i) => `
+    <div class="faq-item">
+      <button class="faq-pergunta" aria-expanded="false" aria-controls="faq-resp-${i}">
+        ${item.pergunta}
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="faq-resposta" id="faq-resp-${i}">${item.resposta}</div>
+    </div>
+  `).join('');
+  $$('.faq-pergunta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const aberto = btn.parentElement.classList.toggle('aberta');
+      btn.setAttribute('aria-expanded', aberto);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+    });
+  });
+}
+
+const menuBtn = $('#menuBtn');
+const nav = $('#nav');
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('aberto');
+    menuBtn.setAttribute('aria-expanded', aberto);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('aberto');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+function linkWhats(mensagem) {
+  if (!CONFIG.whatsapp) return null;
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
+
+function atualizarLinksWhats() {
+  const telLimpo = CONFIG.whatsapp.replace(/\D/g, '');
+  const valido = telLimpo.length >= 10;
+  $$('.btn-whatsapp').forEach(btn => { btn.disabled = !valido; });
+  const btnHero = $('#btnHeroWhats');
+  if (btnHero && valido) btnHero.href = linkWhats('Oi, gostaria de um orçamento de tatuagem.');
+  const btnFloat = $('#btnFloatWhats');
+  if (btnFloat && valido) btnFloat.href = linkWhats('Oi, vi seu portfólio e gostaria de um orçamento.');
+}
+atualizarLinksWhats();
+
+const form = $('#formOrcamento');
+const msgSucesso = $('#msgSucesso');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = $('#nome').value.trim();
+    const whatsapp = $('#whatsapp').value.trim();
+    const estilo = $('#estilo').value;
+    const descricao = $('#descricao').value.trim();
+    const mensagem = `Oi, ${CONFIG.nome}! Gostaria de um orçamento de tatuagem.\nNome: ${nome}\nWhatsApp: ${whatsapp}\nEstilo: ${estilo}\nIdeia/tamanho: ${descricao}`;
+    const link = linkWhats(mensagem);
+    if (link) {
+      window.open(link, '_blank');
+      if (msgSucesso) {
+        msgSucesso.style.display = 'block';
+        setTimeout(() => { msgSucesso.style.display = 'none'; }, 4000);
+      }
+      form.reset();
+    } else {
+      alert('Telefone do WhatsApp não configurado. Edite o bloco CONFIG no arquivo.');
+    }
+  });
+}
+
+/* Intersection Observer para animações de entrada */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visivel');
+    }
+  });
+}, { threshold: 0.1 });
+
+$$('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

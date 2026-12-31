@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fotógrafo / Videomaker — Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================
+     TOKENS — EDITE AQUI (cores do nicho)
+     ========================================== */
+  :root {
+    --cor-fundo: #fbfbf9;
+    --cor-texto: #1a1a1a;
+    --cor-texto-suave: #666666;
+    --cor-acento: #000000;
+    --cor-acento-suave: #4a4a4a;
+    --cor-borda: #e5e5e5;
+    --cor-fundo-card: #ffffff;
+    --cor-sombra: rgba(0, 0, 0, 0.06);
+    --fonte-titulos: 'Playfair Display', serif;
+    --fonte-corpo: 'Source Sans 3', sans-serif;
+    --tam-hero: clamp(3rem, 8vw, 5.5rem);
+    --tam-sub: clamp(1.25rem, 2.5vw, 1.75rem);
+    --espacamento: clamp(2.5rem, 6vw, 5rem);
+    --raio: 4px;
+    --transicao: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: var(--transicao); }
+  .reveal.visivel { opacity: 1; transform: translateY(0); }
+
+  h1, h2, h3, .eyebrow {
+    font-family: var(--fonte-titulos);
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: var(--tam-hero); line-height: 1.05; }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.15; margin-bottom: 1rem; text-align: center; }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+  p { max-width: 64ch; margin-bottom: 1.25rem; }
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--cor-acento);
+    margin-bottom: 1rem;
+    display: block;
+    font-family: var(--fonte-corpo);
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  section { padding: var(--espacamento) 0; position: relative; }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(251, 251, 249, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--cor-borda);
+    z-index: 100;
+  }
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .logo { font-family: var(--fonte-titulos); font-size: 1.75rem; font-weight: 600; text-decoration: none; color: var(--cor-texto); letter-spacing: -0.03em; }
+  .logo:hover { color: var(--cor-acento-suave); }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav a { text-decoration: none; color: var(--cor-texto-suave); font-size: 0.95rem; font-family: var(--fonte-titulos); font-weight: 500; transition: var(--transicao); }
+  nav a:hover, nav a:focus { color: var(--cor-acento); outline: 2px solid var(--cor-acento); outline-offset: 4px; border-radius: 3px; }
+  .menu-btn { display: none; background: none; border: none; color: var(--cor-texto); font-size: 1.75rem; cursor: pointer; }
+
+  /* Herói */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--espacamento) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero .eyebrow { letter-spacing: 0.4em; }
+  .hero h1 { max-width: 60ch; margin-bottom: 1.25rem; }
+  .hero p { max-width: 52ch; opacity: 0.7; margin-bottom: 2rem; font-size: 1.15rem; }
+  .hero .botoes { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 2rem;
+    border: 1px solid var(--cor-acento);
+    border-radius: var(--raio);
+    font-family: var(--fonte-titulos);
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--cor-texto);
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .btn-whatsapp {
+    background: var(--cor-acento);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  }
+  .btn-whatsapp:hover:not(:disabled) { background: #1a1a1a; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+  .btn-whatsapp:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-outline {
+    background: transparent;
+    color: var(--cor-texto);
+  }
+  .btn-outline:hover { border-color: var(--cor-acento); color: var(--cor-acento); transform: translateY(-2px); }
+
+  /* Galeria por evento */
+  .galeria { position: relative; }
+  .galeria-intro { text-align: center; max-width: 60ch; margin: 0 auto 3rem; opacity: 0.7; }
+  .filtros { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+  .filtro-btn {
+    background: transparent;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto-suave);
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--raio);
+    font-family: var(--fonte-corpo);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .filtro-btn.ativo, .filtro-btn:hover {
+    background: var(--cor-acento);
+    border-color: var(--cor-acento);
+    color: #ffffff;
+  }
+  .filtro-btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .galeria-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .card-imagem {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: var(--cor-fundo-card);
+    border: 1px solid var(--cor-borda);
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .card-imagem img { width: 100%; height: 100%; object-fit: cover; display: block; transition: var(--transicao); opacity: 0.95; }
+  .card-imagem:hover { border-color: var(--cor-acento); transform: translateY(-6px); box-shadow: 0 12px 30px var(--cor-sombra); }
+  .card-imagem:hover img { transform: scale(1.04); opacity: 1; }
+  .card-imagem:focus-within { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .categoria { position: absolute; bottom: 1rem; left: 1rem; background: rgba(0,0,0,0.65); color: #fff; padding: 0.4rem 0.9rem; border-radius: 4px; font-size: 0.8rem; font-family: var(--fonte-titulos); }
+
+  /* Sobre */
+  .sobre { background: var(--cor-fundo-card); }
+  .sobre-grid { display: grid; gap: 4rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  @media (max-width: 768px) { .sobre-grid { grid-template-columns: 1fr; } }
+  .sobre img { width: 100%; border-radius: var(--raio); border: 1px solid var(--cor-borda); display: block; transition: var(--transicao); }
+  .sobre img:hover { transform: scale(1.02); }
+  .sobre-conteudo h2 { text-align: left; }
+
+  /* Pacotes */
+  .pacotes { background: #f5f5f3; }
+  .pacotes h2 { text-align: center; }
+  .pacotes .grid { max-width: 1000px; margin: 0 auto; }
+  .pacote {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 3rem 2rem;
+    background: var(--cor-fundo-card);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transicao);
+  }
+  .pacote:hover { border-color: var(--cor-acento); transform: translateY(-4px); box-shadow: 0 12px 30px var(--cor-sombra); }
+  .pacote h3 { font-size: 1.75rem; margin-bottom: 0.5rem; }
+  .preco { font-size: 2.25rem; font-family: var(--fonte-titulos); color: var(--cor-acento); margin-bottom: 1rem; }
+  .pacote ul { list-style: none; margin-bottom: 1.5rem; padding-left: 0; color: var(--cor-texto-suave); flex: 1; }
+  .pacote li { margin-bottom: 0.65rem; padding-left: 1.4rem; position: relative; }
+  .pacote li::before { content: "—"; position: absolute; left: 0; color: var(--cor-acento); }
+  .pacote .btn { width: 100%; justify-content: center; border: none; background: var(--cor-acento); color: #ffffff; }
+  .pacote .btn:hover:not(:disabled) { background: #1a1a1a; transform: translateY(-2px); }
+
+  /* Depoimentos */
+  .depoimentos { background: var(--cor-fundo-card); }
+  .depoimentos h2 { text-align: center; }
+  .depoimentos .grid { max-width: 900px; margin: 0 auto; }
+  .depoimento {
+    border-left: 4px solid var(--cor-acento);
+    padding: 2rem 2.5rem;
+    background: #fafaf8;
+    margin-bottom: 1.5rem;
+    border-radius: 0 var(--raio) var(--raio) 0;
+  }
+  .depoimento p { font-style: italic; font-size: 1.15rem; opacity: 0.9; }
+  .depoimento .autor { margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; color: var(--cor-acento-suave); font-family: var(--fonte-titulos); }
+
+  /* Contato / Formulário */
+  .contato { background: var(--cor-acento); color: #ffffff; }
+  .contato h2 { color: #ffffff; text-align: center; }
+  .contato .grid { display: grid; gap: 3.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 768px) { .contato .grid { grid-template-columns: 1fr; } }
+  .form-orcamento { background: var(--cor-fundo-card); color: var(--cor-texto); padding: 2.5rem; border-radius: var(--raio); }
+  .form-orcamento label { display: block; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--cor-texto-suave); }
+  .form-orcamento input, .form-orcamento select, .form-orcamento textarea {
+    width: 100%;
+    padding: 0.85rem;
+    margin-bottom: 1.1rem;
+    background: #fbfbf9;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    border-radius: var(--raio);
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    transition: var(--transicao);
+  }
+  .form-orcamento input:focus, .form-orcamento select:focus, .form-orcamento textarea:focus { outline: 2px solid var(--cor-acento); border-color: var(--cor-acento); }
+  .form-orcamento .btn { width: 100%; justify-content: center; border: none; background: var(--cor-acento); color: #ffffff; }
+  .contato-info h3 { color: #ffffff; }
+  .contato-info p { color: rgba(255,255,255,0.8); max-width: 56ch; }
+
+  /* WhatsApp flutuante */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+  }
+  .whatsapp-float .btn {
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    padding: 1.1rem 2rem;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    border-radius: 50px;
+  }
+  .whatsapp-float .btn:hover:not(:disabled) { background: #1ebe57; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5); }
+  .whatsapp-float .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .whatsapp-float span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+    text-align: center;
+  }
+
+  /* Rodapé */
+  footer {
+    border-top: 1px solid var(--cor-borda);
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { position: fixed; inset: 72px 0 0 0; background: var(--cor-fundo); flex-direction: column; padding: 2rem; border-bottom: 1px solid var(--cor-borda); transform: translateX(100%); transition: transform 0.3s ease; z-index: 40; }
+    nav.aberto { transform: translateX(0); }
+    nav ul { flex-direction: column; gap: 1.5rem; }
+    .menu-btn { display: block; }
+    .hero { min-height: 70vh; padding: 5rem 0 2rem; }
+    .hero h1 { font-size: 2.75rem; }
+    section { padding: 3.5rem 0; }
+    .whatsapp-float { bottom: 1rem; right: 1rem; }
+    .whatsapp-float .btn { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+    .whatsapp-float span { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo" aria-label="Início">Fotógrafo / Videomaker</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#galeria">Portfólio</a></li>
+        <li><a href="#pacotes">Pacotes</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Orçamento</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="container">
+    <span class="eyebrow reveal">Fotografia e vídeo em alta resolução</span>
+    <h1 class="reveal" style="transition-delay: 0.1s;">Momentos que valem ser guardados.</h1>
+    <p class="reveal" style="transition-delay: 0.2s;">Seu trabalho merece ser visto com qualidade. Portfólio em alta resolução, separado por evento, pronto para impressionar quem contrata.</p>
+    <div class="botoes reveal" style="transition-delay: 0.3s;">
+      <a href="https://wa.me/5511999999999?text=Oi,%20gostaria%20de%20um%20or%C3%A7amento%20de%20fotografia%20ou%20v%C3%ADdeo." class="btn btn-whatsapp" id="btnHeroWhats">Falar pelo WhatsApp</a>
+      <a href="#galeria" class="btn btn-outline">Ver portfólio</a>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="container">
+    <h2 class="reveal">Por tipo de evento</h2>
+    <p class="galeria-intro reveal">Escolha uma categoria para ver os trabalhos correspondentes.</p>
+    <div class="filtros reveal">
+      <button class="filtro-btn ativo" data-filtro="todos">Todos</button>
+      <button class="filtro-btn" data-filtro="casamento">Casamento</button>
+      <button class="filtro-btn" data-filtro="ensaio">Ensaio</button>
+      <button class="filtro-btn" data-filtro="produtos">Produtos</button>
+    </div>
+    <div class="galeria-grid" id="galeriaGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="container">
+    <div class="sobre-grid reveal">
+      <div>
+        <h2>Sobre o trabalho</h2>
+        <p>Fotos e vídeos entregues em alta resolução, com tratamento de cor e atenção aos detalhes. Cada evento tem sua própria atmosfera e registro.</p>
+        <p>Casamentos, ensaios pessoais e fotografia de produtos para lojas e redes sociais. Entregas rápidas e arquivos prontos para impressão e web.</p>
+      </div>
+      <div>
+        <img src="img/fotografo-sobre.jpg" alt="Fotógrafo trabalhando" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pacotes" id="pacotes">
+  <div class="container">
+    <h2 class="reveal">Pacotes</h2>
+    <div class="grid" id="pacotesGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="container">
+    <h2 class="reveal">Depoimentos</h2>
+    <div class="grid" id="depoimentosGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="container">
+    <h2 class="reveal">Orçamento</h2>
+    <div class="grid">
+      <div class="contato-info reveal">
+        <h3>Peça seu orçamento</h3>
+        <p>Informe o tipo de evento, data e local. Respondo com valores e disponibilidade pelo WhatsApp.</p>
+        <p style="margin-top:1.5rem;"><strong>WhatsApp:</strong> <a href="https://wa.me/5511999999999" style="color:#ffffff; text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.5);">(11) 99999-9999</a></p>
+      </div>
+      <div class="form-orcamento reveal">
+        <form id="formOrcamento" novalidate>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required placeholder="Seu nome">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" required placeholder="(11) 99999-9999">
+          <label for="evento">Tipo de evento</label>
+          <select id="evento">
+            <option value="casamento">Casamento</option>
+            <option value="ensaio">Ensaio</option>
+            <option value="produtos">Fotografia de produtos</option>
+            <option value="video">Vídeo</option>
+            <option value="outro">Outro</option>
+          </select>
+          <label for="descricao">Data, local e detalhes</label>
+          <textarea id="descricao" rows="4" required placeholder="Ex: casamento, dia 15/08, São Paulo"></textarea>
+          <button type="submit" class="btn btn-whatsapp">Enviar orçamento pelo WhatsApp</button>
+        </form>
+        <p id="msgSucesso" style="margin-top:1rem; color:#ffffff; font-weight:600; display:none;">Link do WhatsApp aberto com sua mensagem!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Fotógrafo / Videomaker. Alta resolução, entregue com cuidado.</p>
+  </div>
+</footer>
+
+<div class="whatsapp-float">
+  <a href="https://wa.me/5511999999999?text=Oi,%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20um%20or%C3%A7amento." class="btn btn-whatsapp" id="btnFloatWhats" title="Falar pelo WhatsApp">💬</a>
+  <span>WhatsApp</span>
+</div>
+
+<script>
+// ==========================================
+// EDITE AQUI — CONFIG do cliente
+// ==========================================
+const CONFIG = {
+  nome: "Estúdio Visão Clara",
+  profissao: "Fotógrafo / Videomaker",
+  localizacao: "São Paulo, SP",
+  whatsapp: "5511999999999",
+  cores: {
+    fundo: "#fbfbf9",
+    texto: "#1a1a1a",
+    acento: "#000000",
+  },
+  imagens: {
+    hero: "img/fotografo-hero.jpg",
+    galeria: [
+      { src: "img/fotografo-galeria.jpg", cat: "casamento", alt: "Casamento" },
+      { src: "img/foto-gal-2.jpg", cat: "ensaio", alt: "Ensaio" },
+      { src: "img/foto-gal-3.jpg", cat: "produtos", alt: "Produtos" },
+      { src: "img/foto-gal-4.jpg", cat: "casamento", alt: "Casamento 2" },
+      { src: "img/foto-gal-5.jpg", cat: "ensaio", alt: "Ensaio 2" },
+      { src: "img/foto-gal-6.jpg", cat: "produtos", alt: "Produtos 2" },
+    ],
+  },
+  textoHeroi: "Momentos que valem ser guardados.",
+  sobre: "Fotos e vídeos entregues em alta resolução, com tratamento de cor e atenção aos detalhes. Cada evento tem sua própria atmosfera e registro.",
+  depoimentos: [
+    { autor: "Ana L.", texto: "As fotos ficaram incríveis, superaram nossas expectativas. Qualidade impecável." },
+    { autor: "Carlos M.", texto: "Entrega rápida e um olhar atento aos detalhes. Recomendo muito." },
+  ],
+  pacotes: [
+    { nome: "Básico", preco: "R$ 800", itens: ["Até 2 horas de cobertura", "30 fotos tratadas", "Entrega em 7 dias"], destaque: false },
+    { nome: "Completo", preco: "R$ 1.500", itens: ["Dia inteiro de cobertura", "100 fotos tratadas", "Vídeo de destaque (1 min)", "Entrega em 10 dias"], destaque: true },
+    { nome: "Premium", preco: "R$ 2.200", itens: ["Dois dias de cobertura", "200 fotos tratadas", "Vídeo completo (5 min)", "Álbum digital", "Entrega em 15 dias"], destaque: false },
+  ],
+  faq: [],
+};
+// ==========================================
+// FIM DA EDIÇÃO DO CLIENTE
+// ==========================================
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function formatarTel(v) {
+  return v.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{4})$/, '$1-$2');
+}
+
+const inputTel = $('#whatsapp');
+if (inputTel) {
+  inputTel.addEventListener('input', (e) => {
+    e.target.value = formatarTel(e.target.value);
+  });
+}
+
+const galeriaGrid = $('#galeriaGrid');
+const filtros = $$('.filtro-btn');
+
+function renderGaleria(filtro = 'todos') {
+  galeriaGrid.innerHTML = CONFIG.imagens.galeria
+    .filter(img => filtro === 'todos' || img.cat === filtro)
+    .map((img, i) => `
+      <div class="card-imagem reveal" tabindex="0" role="button" aria-label="${img.alt}" style="transition-delay: ${i * 0.08}s">
+        <img src="${img.src}" alt="${img.alt}" loading="lazy">
+        <div class="categoria">${img.cat.charAt(0).toUpperCase() + img.cat.slice(1)}</div>
+      </div>
+    `).join('');
+}
+
+if (galeriaGrid) renderGaleria();
+
+filtros.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filtros.forEach(b => b.classList.remove('ativo'));
+    btn.classList.add('ativo');
+    renderGaleria(btn.dataset.filtro);
+  });
+  btn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') btn.click();
+  });
+});
+
+const pacotesGrid = $('#pacotesGrid');
+if (pacotesGrid) {
+  pacotesGrid.innerHTML = CONFIG.pacotes.map(p => `
+    <div class="pacote reveal">
+      ${p.destaque ? '<span class="tag-destaque">Mais procurado</span>' : ''}
+      <h3>${p.nome}</h3>
+      <div class="preco">${p.preco}</div>
+      <ul>
+        ${p.itens.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+      <a href="https://wa.me/${CONFIG.whatsapp}?text=Oi,%20gostaria%20de%20contratar%20o%20pacote%20${encodeURIComponent(p.nome)}." class="btn btn-whatsapp" target="_blank" rel="noopener">Contratar pelo WhatsApp</a>
+    </div>
+  `).join('');
+}
+
+const depoimentosGrid = $('#depoimentosGrid');
+if (depoimentosGrid) {
+  depoimentosGrid.innerHTML = CONFIG.depoimentos.map(d => `
+    <div class="depoimento reveal">
+      <p>“${d.texto}”</p>
+      <div class="autor">— ${d.autor}</div>
+    </div>
+  `).join('');
+}
+
+const menuBtn = $('#menuBtn');
+const nav = $('#nav');
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('aberto');
+    menuBtn.setAttribute('aria-expanded', aberto);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('aberto');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+}
+
+function linkWhats(mensagem) {
+  if (!CONFIG.whatsapp) return null;
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
+
+function atualizarLinksWhats() {
+  const telLimpo = CONFIG.whatsapp.replace(/\D/g, '');
+  const valido = telLimpo.length >= 10;
+  $$('.btn-whatsapp').forEach(btn => {
+    if (!btn.closest('.pacote')) btn.disabled = !valido;
+  });
+  const btnHero = $('#btnHeroWhats');
+  if (btnHero && valido) btnHero.href = linkWhats('Oi, gostaria de um orçamento de fotografia ou vídeo.');
+  const btnFloat = $('#btnFloatWhats');
+  if (btnFloat && valido) btnFloat.href = linkWhats('Oi, vi seu portfólio e gostaria de um orçamento.');
+}
+atualizarLinksWhats();
+
+const form = $('#formOrcamento');
+const msgSucesso = $('#msgSucesso');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = $('#nome').value.trim();
+    const whatsapp = $('#whatsapp').value.trim();
+    const evento = $('#evento').value;
+    const descricao = $('#descricao').value.trim();
+    const mensagem = `Oi, ${CONFIG.nome}! Gostaria de um orçamento de fotografia/vídeo.\nNome: ${nome}\nWhatsApp: ${whatsapp}\nEvento: ${evento}\nDetalhes: ${descricao}`;
+    const link = linkWhats(mensagem);
+    if (link) {
+      window.open(link, '_blank');
+      if (msgSucesso) {
+        msgSucesso.style.display = 'block';
+        setTimeout(() => { msgSucesso.style.display = 'none'; }, 4000);
+      }
+      form.reset();
+    } else {
+      alert('Telefone do WhatsApp não configurado. Edite o bloco CONFIG no arquivo.');
+    }
+  });
+}
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visivel');
+  });
+}, { threshold: 0.1 });
+$$('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

@@ -1,269 +1,833 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Desenvolvedor Premium | Experiências Digitais 3D</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <!-- GSAP para Animações -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
-    
-    <style>
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #030305;
-            color: #ffffff;
-            overflow-x: hidden;
-        }
-        h1, h2, h3, .font-code {
-            font-family: 'Space Grotesk', sans-serif;
-        }
-        #canvas-3d {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.6;
-        }
-        .portfolio-glass {
-            background: rgba(10, 10, 15, 0.75);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .portfolio-glass:hover {
-            border-color: rgba(59, 130, 246, 0.3);
-            transform: translateY(-5px);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfólio + Orçamento — Sites para profissionais criativos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ==========================================
+     TOKENS — EDITE AQUI (cores da vitrine)
+     ========================================== */
+  :root {
+    --cor-fundo: #050507;
+    --cor-texto: #f5f5f5;
+    --cor-texto-suave: #a1a1aa;
+    --cor-acento: #d4af37;
+    --cor-acento-escuro: #b8860b;
+    --cor-acento-claro: #f0d98b;
+    --cor-borda: rgba(255, 255, 255, 0.08);
+    --cor-fundo-card: rgba(17, 17, 17, 0.6);
+    --cor-sombra: rgba(212, 175, 55, 0.10);
+    --fonte-titulos: 'Playfair Display', serif;
+    --fonte-corpo: 'Inter', sans-serif;
+    --tam-hero: clamp(3rem, 9vw, 6rem);
+    --tam-sub: clamp(1.25rem, 2.5vw, 1.75rem);
+    --espacamento: clamp(2rem, 6vw, 5rem);
+    --raio: 14px;
+    --transicao: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Animações */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 20px var(--cor-sombra); }
+    50% { box-shadow: 0 0 40px var(--cor-sombra); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .reveal { opacity: 0; transform: translateY(40px); transition: var(--transicao); }
+  .reveal.visivel { opacity: 1; transform: translateY(0); }
+
+  /* Tipografia */
+  h1, h2, h3, .eyebrow {
+    font-family: var(--fonte-titulos);
+    letter-spacing: -0.02em;
+  }
+  h1 { font-size: var(--tam-hero); line-height: 1.05; }
+  h2 { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 1.15; margin-bottom: 1rem; text-align: center; }
+  h3 { font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 0.75rem; }
+  p { max-width: 64ch; margin-bottom: 1.25rem; }
+  .eyebrow {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--cor-acento);
+    margin-bottom: 1rem;
+    display: block;
+    font-family: var(--fonte-corpo);
+    font-weight: 700;
+  }
+
+  /* Gradiente de texto */
+  .gradiente-texto {
+    background: linear-gradient(135deg, #ffffff 0%, var(--cor-acento-claro) 45%, var(--cor-acento) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Layout */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  section { padding: var(--espacamento) 0; position: relative; }
+  .grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  /* Elemento decorativo */
+  .decor-blob {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.06) 0%, transparent 60%);
+    border-radius: 50%;
+    z-index: -1;
+    filter: blur(60px);
+  }
+  .decor-blob-1 { top: -200px; left: -200px; }
+  .decor-blob-2 { bottom: -200px; right: -200px; background: radial-gradient(circle, rgba(255, 255, 255, 0.02) 0%, transparent 60%); }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    background: rgba(5, 5, 7, 0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--cor-borda);
+    z-index: 100;
+  }
+  .nav-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .logo { font-family: var(--fonte-titulos); font-size: 1.6rem; font-weight: 700; text-decoration: none; color: var(--cor-texto); letter-spacing: -0.03em; }
+  .logo:hover { color: var(--cor-acento); }
+  nav ul { display: flex; gap: 2.5rem; list-style: none; }
+  nav a { text-decoration: none; color: var(--cor-texto-suave); font-size: 0.9rem; font-family: var(--fonte-titulos); font-weight: 500; transition: var(--transicao); text-transform: uppercase; letter-spacing: 0.05em; }
+  nav a:hover, nav a:focus { color: var(--cor-acento); outline: 2px solid var(--cor-acento); outline-offset: 4px; border-radius: 3px; }
+  .menu-btn { display: none; background: none; border: none; color: var(--cor-texto); font-size: 1.75rem; cursor: pointer; }
+
+  /* Badge disponível */
+  .badge-disponivel {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(212, 175, 55, 0.10);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 50px;
+    color: var(--cor-acento-claro);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+    animation: pulseGlow 3s infinite;
+  }
+  .badge-dot {
+    width: 8px; height: 8px;
+    background: var(--cor-acento);
+    border-radius: 50%;
+    animation: pulseGlow 2s infinite;
+  }
+
+  /* Herói */
+  .hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: var(--espacamento) 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero .container { position: relative; z-index: 1; }
+  .hero h1 { max-width: 70ch; margin-bottom: 1.5rem; }
+  .hero p { max-width: 56ch; opacity: 0.85; margin-bottom: 2.5rem; font-size: 1.15rem; }
+  .hero .botoes { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* Botões */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 1rem 2rem;
+    border: 1px solid var(--cor-acento);
+    border-radius: var(--raio);
+    font-family: var(--fonte-titulos);
+    font-size: 0.95rem;
+    text-decoration: none;
+    color: var(--cor-texto);
+    cursor: pointer;
+    transition: var(--transicao);
+  }
+  .btn:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .btn-whatsapp {
+    background: var(--cor-acento);
+    color: #050507;
+    box-shadow: 0 4px 15px var(--cor-sombra);
+  }
+  .btn-whatsapp:hover:not(:disabled) { background: var(--cor-acento-claro); transform: translateY(-3px); box-shadow: 0 8px 25px var(--cor-sombra); }
+  .btn-whatsapp:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-outline {
+    background: transparent;
+    color: var(--cor-texto);
+  }
+  .btn-outline:hover { border-color: var(--cor-acento); color: var(--cor-acento); transform: translateY(-2px); }
+
+  /* O problema / solução */
+  .duas-colunas { display: grid; gap: 4rem; grid-template-columns: 1fr 1fr; align-items: center; }
+  @media (max-width: 768px) { .duas-colunas { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .bloco-conteudo {
+    background: var(--cor-fundo-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 3rem;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  }
+  .bloco-conteudo h3 { color: var(--cor-acento-claro); margin-bottom: 1rem; font-size: 1.75rem; }
+  .bloco-conteudo p { color: var(--cor-texto-suave); }
+
+  /* Modelos */
+  .modelos { background: #020203; }
+  .modelos h2 { text-align: center; }
+  .modelos-intro { text-align: center; max-width: 60ch; margin: 0 auto 3rem; opacity: 0.85; }
+  .modelos-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .card-modelo {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: var(--cor-fundo-card);
+    backdrop-filter: blur(8px);
+    transition: var(--transicao);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-modelo:hover { border-color: var(--cor-acento); transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+  .card-modelo:focus-within { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+  .card-imagem-wrap { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #111111; }
+  .card-imagem-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: var(--transicao); opacity: 0.92; }
+  .card-modelo:hover .card-imagem-wrap img { transform: scale(1.06); opacity: 1; }
+  .card-badge { position: absolute; top: 1rem; right: 1rem; background: var(--cor-acento); color: #050507; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.75rem; font-family: var(--fonte-titulos); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .card-conteudo { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .card-conteudo h3 { margin-bottom: 0.5rem; }
+  .card-conteudo p { color: var(--cor-texto-suave); font-size: 0.9rem; margin-bottom: 1.25rem; flex: 1; line-height: 1.6; }
+  .card-preco { font-family: var(--fonte-titulos); font-size: 1.75rem; color: var(--cor-acento-claro); margin-bottom: 1rem; }
+  .card-conteudo .btn { width: 100%; justify-content: center; border: none; background: var(--cor-acento); color: #050507; }
+  .card-conteudo .btn:hover { background: var(--cor-acento-claro); transform: translateY(-2px); }
+
+  /* O que está incluído */
+  .incluido { background: var(--cor-fundo); }
+  .incluido h2 { text-align: center; }
+  .incluido-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); max-width: 900px; margin: 0 auto; }
+  .item-incluido {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 2rem;
+    background: rgba(17, 17, 17, 0.4);
+    transition: var(--transicao);
+  }
+  .item-incluido:hover { border-color: var(--cor-acento); transform: translateY(-4px); }
+  .item-incluido .icone { font-size: 2rem; margin-bottom: 1rem; display: block; }
+  .item-incluido h4 { margin-bottom: 0.75rem; color: var(--cor-acento-claro); }
+  .item-incluido p { color: var(--cor-texto-suave); font-size: 0.9rem; margin-bottom: 0; line-height: 1.6; }
+
+  /* Como funciona */
+  .passos { position: relative; }
+  .passos h2 { text-align: center; }
+  .passos-intro { text-align: center; max-width: 60ch; margin: 0 auto 4rem; opacity: 0.85; }
+  .passos-grid { display: grid; gap: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .passo {
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    padding: 2.5rem 2rem;
+    background: rgba(17, 17, 17, 0.4);
+    backdrop-filter: blur(8px);
+    transition: var(--transicao);
+    text-align: center;
+  }
+  .passo:hover { border-color: var(--cor-acento); transform: translateY(-6px); }
+  .numero { font-family: var(--fonte-titulos); font-size: 3.5rem; color: var(--cor-acento-claro); line-height: 1; margin-bottom: 1rem; display: block; }
+  .passo h3 { margin-bottom: 0.75rem; }
+  .passo p { color: var(--cor-texto-suave); font-size: 0.95rem; margin-bottom: 0; line-height: 1.6; }
+
+  /* Depoimentos */
+  .depoimentos { background: var(--cor-fundo-card); }
+  .depoimentos h2 { text-align: center; }
+  .depoimentos .grid { max-width: 800px; margin: 0 auto; }
+  .depoimento {
+    border-left: 4px solid var(--cor-acento);
+    padding: 2rem 2.5rem;
+    background: rgba(17, 17, 17, 0.6);
+    margin-bottom: 1.5rem;
+    border-radius: 0 var(--raio) var(--raio) 0;
+  }
+  .depoimento p { font-style: italic; opacity: 0.95; font-size: 1.1rem; line-height: 1.7; }
+  .depoimento .autor { margin-top: 1.25rem; font-weight: 700; font-size: 0.95rem; color: var(--cor-acento-claro); font-family: var(--fonte-titulos); }
+
+  /* FAQ */
+  .faq { background: #020203; }
+  .faq h2 { text-align: center; }
+  .faq-grid { max-width: 720px; margin: 0 auto; }
+  .faq-item { border-bottom: 1px solid var(--cor-borda); padding: 1.25rem 0; }
+  .faq-item:last-child { border-bottom: none; }
+  .faq-pergunta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--fonte-titulos);
+    font-size: 1.1rem;
+    background: none;
+    border: none;
+    color: var(--cor-texto);
+    text-align: left;
+    width: 100%;
+    padding: 0;
+    transition: var(--transicao);
+  }
+  .faq-pergunta:hover { color: var(--cor-acento); }
+  .faq-pergunta:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; border-radius: 4px; }
+  .faq-resposta { max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.4s ease, opacity 0.4s ease; margin-top: 0.75rem; color: var(--cor-texto-suave); line-height: 1.7; }
+  .faq-item.aberta .faq-resposta { max-height: 600px; opacity: 1; }
+
+  /* Contato */
+  .contato { background: var(--cor-acento-escuro); }
+  .contato h2 { color: #ffffff; text-align: center; }
+  .contato .grid { display: grid; gap: 3.5rem; grid-template-columns: 1fr 1fr; align-items: start; }
+  @media (max-width: 768px) { .contato .grid { grid-template-columns: 1fr; } }
+  .contato-info h3 { color: #ffffff; }
+  .contato-info p { color: rgba(255,255,255,0.8); max-width: 56ch; }
+  .contato-info .contato-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+  .contato-info .icone-contato { color: var(--cor-acento-claro); font-size: 1.5rem; flex-shrink: 0; }
+  .contato-info div { flex: 1; }
+  .contato-info strong { color: #ffffff; }
+  .contato-info a { color: var(--cor-acento-claro); text-decoration: none; border-bottom: 1px solid rgba(212,175,55,0.5); }
+  .contato-info a:hover { color: #ffffff; }
+  .form-contato { background: rgba(17, 17, 17, 0.6); backdrop-filter: blur(12px); padding: 2.5rem; border-radius: var(--raio); border: 1px solid var(--cor-borda); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+  .form-contato label { display: block; margin-bottom: 0.6rem; font-size: 0.9rem; color: var(--cor-texto-suave); }
+  .form-contato input, .form-contato select, .form-contato textarea {
+    width: 100%;
+    padding: 0.85rem;
+    margin-bottom: 1.1rem;
+    background: #050507;
+    border: 1px solid var(--cor-borda);
+    color: var(--cor-texto);
+    border-radius: 8px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.95rem;
+    transition: var(--transicao);
+  }
+  .form-contato input:focus, .form-contato select:focus, .form-contato textarea:focus { outline: 2px solid var(--cor-acento); border-color: var(--cor-acento); }
+  .form-contato .btn { width: 100%; justify-content: center; background: var(--cor-acento); color: #050507; border: none; }
+
+  /* WhatsApp flutuante */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 100;
+    animation: pulseGlow 3s infinite;
+  }
+  .whatsapp-float .btn {
+    background: #25d366;
+    color: #ffffff;
+    border: none;
+    padding: 1.1rem 2rem;
+    font-size: 1.15rem;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    border-radius: 50px;
+  }
+  .whatsapp-float .btn:hover:not(:disabled) { background: #1ebe57; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5); }
+  .whatsapp-float .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .whatsapp-float span {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--cor-texto-suave);
+    text-align: center;
+  }
+
+  /* Rodapé */
+  footer {
+    border-top: 1px solid var(--cor-borda);
+    padding: 3rem 0;
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 0.85rem;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    nav { position: fixed; inset: 72px 0 0 0; background: var(--cor-fundo); flex-direction: column; padding: 2rem; border-bottom: 1px solid var(--cor-borda); transform: translateX(100%); transition: transform 0.3s ease; z-index: 40; }
+    nav.aberto { transform: translateX(0); }
+    nav ul { flex-direction: column; gap: 1.5rem; }
+    .menu-btn { display: block; }
+    .hero { min-height: 70vh; padding: 5rem 0 2rem; }
+    .hero h1 { font-size: 2.75rem; }
+    section { padding: 3.5rem 0; }
+    .whatsapp-float { bottom: 1rem; right: 1rem; }
+    .whatsapp-float .btn { width: 56px; height: 56px; padding: 0; justify-content: center; border-radius: 50%; }
+    .whatsapp-float span { display: none; }
+    .duas-colunas { gap: 2rem; }
+    .bloco-conteudo { padding: 2rem; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
 </head>
-<body class="antialiased">
+<body>
 
-    <!-- Canvas para Interatividade 3D -->
-    <div id="canvas-3d"></div>
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="logo" aria-label="Início">Portfólio + Orçamento</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#sobre">A solução</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#incluido">Incluído</a></li>
+        <li><a href="#passos">Como funciona</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#faq">Perguntas</a></li>
+        <li><a href="#contato">Comprar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
-    <!-- HEADER / NAVEGAÇÃO -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-[#030305]/80 backdrop-blur-md border-b border-white/[0.05]">
-        <div class="max-w-7xl mx-auto px-6 md:px-12 h-24 flex items-center justify-between">
-            <div class="text-lg font-bold tracking-[0.3em] text-white">
-                DEVELOPER<span class="text-blue-500">_</span>
-            </div>
-            <nav class="hidden md:flex items-center gap-12 text-xs uppercase tracking-[0.2em] font-medium text-gray-400">
-                <a href="#inicio" class="hover:text-white transition duration-300">Início</a>
-                <a href="#solucoes" class="hover:text-white transition duration-300">Soluções</a>
-                <a href="#portfolio" class="hover:text-white transition duration-300">Portfólio</a>
-                <a href="#contato" class="hover:text-white transition duration-300">Contato</a>
-            </nav>
-            <a href="https://wa.me/5511999999999" target="_blank" class="px-6 py-3 rounded-full bg-white text-black hover:bg-blue-600 hover:text-white transition duration-300 font-bold text-xs uppercase tracking-widest">
-                Iniciar Projeto
-            </a>
+<section class="hero" id="inicio">
+  <div class="container">
+    <div class="decor-blob decor-blob-1"></div>
+    <div class="decor-blob decor-blob-2"></div>
+    <div class="badge-disponivel reveal">
+      <span class="badge-dot"></span>
+      Disponível para novos projetos
+    </div>
+    <span class="eyebrow reveal">Sites profissionais para autônomos e criativos</span>
+    <h1 class="reveal gradiente-texto" style="transition-delay: 0.1s;">Seu trabalho merece mais que um Instagram.</h1>
+    <p class="reveal" style="transition-delay: 0.2s;">Um link único, profissional e pronto para usar. Galeria de trabalhos, orçamento pelo WhatsApp e um cartão de visitas de alto impacto que você coloca na bio.</p>
+    <div class="botoes reveal" style="transition-delay: 0.3s;">
+      <a href="https://wa.me/5511999999999?text=Oi,%20gostaria%20de%20saber%20mais%20sobre%20os%20sites%20modelo%20para%20profissionais." class="btn btn-whatsapp" id="btnHeroWhats">Comprar pelo WhatsApp</a>
+      <a href="#modelos" class="btn btn-outline">Ver os 6 modelos</a>
+    </div>
+  </div>
+</section>
+
+<section class="duas-colunas" id="sobre">
+  <div class="reveal">
+    <div class="bloco-conteudo reveal">
+      <h3>O problema</h3>
+      <p>Seu cliente novo chega pelo Instagram, mas precisa rolar dezenas de posts para achar seu trabalho, não encontra preço e desiste. Um perfil pessoal misturado com trabalho profissional não passa confiança.</p>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay: 0.1s;">
+    <div class="bloco-conteudo reveal" style="transition-delay: 0.1s;">
+      <h3>A solução</h3>
+      <p>Um site profissional de alto impacto com galeria dos seus trabalhos, preços claros e botão direto do WhatsApp. Você coloca na bio do Instagram e envia quando alguém pedir orçamento.</p>
+      <p style="margin-top:1.5rem;"><strong>Ideal para:</strong> tatuadores, fotógrafos, personal trainers, marceneiros, confeiteiras, DJs e outros criativos autônomos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="modelos" id="modelos">
+  <div class="container">
+    <h2 class="reveal">Escolha seu modelo</h2>
+    <p class="modelos-intro reveal">Cada site vem com suas próprias fotos profissionais, textos prontos e cores do seu nicho. Você só edita o bloco "EDITE AQUI".</p>
+    <div class="modelos-grid" id="modelosGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="incluido" id="incluido">
+  <div class="container">
+    <h2 class="reveal">O que está incluído</h2>
+    <div class="incluido-grid" id="incluidoGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="passos" id="passos">
+  <div class="container">
+    <h2 class="reveal">Como funciona</h2>
+    <p class="passos-intro reveal">Três passos e seu site está no ar.</p>
+    <div class="passos-grid">
+      <div class="passo reveal">
+        <span class="numero">1</span>
+        <h3>Escolha o modelo</span>
+        <p>Escolha o site do seu nicho: tatuagem, fotografia, personal training, marcenaria, confeitaria ou música.</p>
+      </div>
+      <div class="passo reveal">
+        <span class="numero">2</span>
+        <h3>Personalize</span>
+        <p>Edite o bloco "EDITE AQUI" com seu nome, telefone do WhatsApp, textos, fotos e cores. Não precisa saber programar.</p>
+      </div>
+      <div class="passo reveal">
+        <span class="numero">3</span>
+        <h3>Publique</span>
+        <p>Hospede gratuitamente no Netlify, GitHub Pages ou Vercel e coloque o link na bio do Instagram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="depoimentos" id="depoimentos">
+  <div class="container">
+    <h2 class="reveal">O que dizem quem já comprou</h2>
+    <div class="grid" id="depoimentosGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="reveal">Perguntas frequentes</h2>
+    <div class="faq-grid" id="faqGrid">
+      <!-- Itens injetados por JS -->
+    </div>
+  </div>
+</section>
+
+<section class="contato" id="contato">
+  <div class="container">
+    <h2 class="reveal">Pronto para ter seu site?</h2>
+    <div class="grid">
+      <div class="contato-info reveal">
+        <h3>Fale conosco</h3>
+        <div class="contato-item reveal">
+          <span class="icone-contato">💬</span>
+          <div>
+            <strong>WhatsApp</strong>
+            <p><a href="https://wa.me/5511999999999" id="linkContatoWhats">(11) 99999-9999</a></p>
+          </div>
         </div>
-    </header>
+        <div class="contato-item reveal" style="transition-delay: 0.1s;">
+          <span class="icone-contato">✉️</span>
+          <div>
+            <strong>E-mail</strong>
+            <p><a href="mailto:vendas@seusite.com.br">vendas@seusite.com.br</a></p>
+          </div>
+        </div>
+        <div class="contato-item reveal" style="transition-delay: 0.2s;">
+          <span class="icone-contato">📍</span>
+          <div>
+            <strong>Local</strong>
+            <p>São Paulo, SP — atendemos todo o Brasil online</p>
+          </div>
+        </div>
+      </div>
+      <div class="form-contato reveal">
+        <form id="formContato" novalidate>
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" required placeholder="Seu nome">
+          <label for="whatsapp">WhatsApp</label>
+          <input type="tel" id="whatsapp" required placeholder="(11) 99999-9999">
+          <label for="interesse">Qual modelo te interessa?</label>
+          <select id="interesse">
+            <option value="qualquer">Qualquer um dos 6 modelos</option>
+            <option value="tatuador">Tatuador / Piercer</option>
+            <option value="fotografo">Fotógrafo / Videomaker</option>
+            <option value="personal">Personal Trainer</option>
+            <option value="marceneiro">Marceneiro / Serralheiro</option>
+            <option value="confeiteira">Confeiteira / Cake Designer</option>
+            <option value="dj">DJ / Músico / Banda</option>
+          </select>
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" rows="4" required placeholder="Conte um pouco sobre seu negócio"></textarea>
+          <button type="submit" class="btn btn-whatsapp">Enviar pelo WhatsApp</button>
+        </form>
+        <p id="msgSucesso" style="margin-top:1rem; color:#f0d98b; font-weight:600; display:none;">Mensagem enviada pelo WhatsApp!</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <main class="relative z-10">
+<footer>
+  <div class="container">
+    <p>&copy; 2026 Portfólio + Orçamento. Sites profissionais para criativos autônomos.</p>
+  </div>
+</footer>
 
-        <!-- SEÇÃO 1: HERO -->
-        <section id="inicio" class="min-h-screen flex items-center pt-24 px-6 md:px-12 max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-12 gap-12 items-center w-full">
-                <div class="md:col-span-8 space-y-8">
-                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-bold tracking-[0.2em] uppercase text-blue-400">
-                        <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-                        Disponível para novos projetos de alto valor
-                    </span>
-                    <h1 class="text-5xl md:text-8xl font-bold tracking-tight leading-[1.05]">
-                        Desenvolvo<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-500">experiências imersivas</span> para marcas líderes.
-                    </h1>
-                    <p class="text-gray-400 text-lg font-light leading-relaxed max-w-xl">
-                        Especialista em criar sites corporativos, landing pages de alto padrão e aplicações interativas 3D em tempo real que geram desejo e convertem visitantes em clientes de alto valor.
-                    </p>
-                    <div class="flex gap-4">
-                        <a href="#portfolio" class="px-8 py-4 bg-white text-black font-bold text-xs uppercase tracking-widest hover:bg-blue-600 hover:text-white transition duration-300 rounded-lg">
-                            Ver Portfólio
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
+<div class="whatsapp-float">
+  <a href="https://wa.me/5511999999999?text=Oi,%20gostaria%20de%20comprar%20um%20site%20modelo%20de%20portf%C3%B3lio." class="btn btn-whatsapp" id="btnFloatWhats" title="Falar pelo WhatsApp">💬</a>
+  <span>WhatsApp</span>
+</div>
 
-        <!-- SEÇÃO 2: SOLUÇÕES / CAPACIDADE -->
-        <section id="solucoes" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
-                <span class="text-xs font-bold tracking-[0.3em] text-blue-500 uppercase">Especialidades</span>
-                <h2 class="text-4xl md:text-5xl font-bold">Arquitetura de Softwares Web</h2>
-                <p class="text-gray-400 font-light">Tecnologia, design e psicologia de conversão integrados.</p>
-            </div>
+<script>
+// ==========================================
+// EDITE AQUI — CONFIG da vitrine
+// ==========================================
+const CONFIG = {
+  nome: "Portfólio + Orçamento",
+  whatsapp: "5511999999999", // apenas números, com DDI e DDD
+  cores: {
+    fundo: "#050507",
+    texto: "#f5f5f5",
+    acento: "#d4af37",
+  },
+  modelos: [
+    {
+      nome: "Tatuador / Piercer",
+      arquivo: "tatuador-piercer.html",
+      imagem: "img/tatuador-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Galeria por estilo (fineline, old school, realismo), cuidados pós e orçamento pelo WhatsApp.",
+      categoria: "Tatuagem",
+    },
+    {
+      nome: "Fotógrafo / Videomaker",
+      arquivo: "fotografo-videomaker.html",
+      imagem: "img/fotografo-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Portfólio em alta resolução dividido por evento, pacotes e botão de orçamento.",
+      categoria: "Fotografia",
+    },
+    {
+      nome: "Personal Trainer",
+      arquivo: "personal-trainer.html",
+      imagem: "img/personal-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Antes e depois, planos presencial e online, depoimentos e agendamento de avaliação.",
+      categoria: "Fitness",
+    },
+    {
+      nome: "Marceneiro / Serralheiro",
+      arquivo: "marceneiro-serralheiro.html",
+      imagem: "img/marceneiro-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Fotos de projetos, tipos de materiais, prazo médio e visita/orçamento.",
+      categoria: "Móveis",
+    },
+    {
+      nome: "Confeiteira / Cake Designer",
+      arquivo: "confeiteira-cake-designer.html",
+      imagem: "img/confeiteira-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Catálogo de bolos, tabela de tamanhos/sabores, regras de encomenda e WhatsApp.",
+      categoria: "Confeitaria",
+    },
+    {
+      nome: "DJ / Músico / Banda",
+      arquivo: "dj-musica-banda.html",
+      imagem: "img/dj-hero.jpg",
+      preco: "R$ 290",
+      descricao: "Vídeos de apresentações, links Spotify/YouTube, repertório e fechamento de data.",
+      categoria: "Música",
+    },
+  ],
+  incluido: [
+    { icone: "📱", titulo: "Site responsivo", descricao: "Funciona perfeitamente em celular, tablet e desktop." },
+    { icone: "💬", titulo: "WhatsApp integrado", descricao: "Botão flutuante e formulário que abrem conversa pronta." },
+    { icone: "🖼️", titulo: "Galeria profissional", descricao: "Seus trabalhos organizados por categoria do seu nicho." },
+    { icone: "✏️", titulo: "Fácil de editar", descricao: "Bloco 'EDITE AQUI' — você muda textos, cores e fotos sozinho." },
+    { icone: "🚀", titulo: "Hospedagem grátis", descricao: "Publique no Netlify, GitHub Pages ou Vercel sem custo." },
+    { icone: "📄", titulo: "Guia de edição", descricao: "Documento passo a passo em português para personalizar tudo." },
+  ],
+  depoimentos: [
+    { autor: "Tatuador — São Paulo", texto: "Meu site ficou incrível. Clientes chegam direto pelo link da bio e já falam preço." },
+    { autor: "Fotógrafo — Rio de Janeiro", texto: "Finalmente consigo mostrar meu portfólio de forma profissional e fechar mais eventos." },
+    { autor: "Personal Trainer — Belo Horizonte", texto: "O antes/depois e os planos vendem sozinhos. Recomendo muito." },
+  ],
+  faq: [
+    { pergunta: "Preciso saber programar?", resposta: "Não. Você edita apenas o bloco 'EDITE AQUI' com nome, telefone, textos e fotos." },
+    { pergunta: "Posso hospedar de graça?", resposta: "Sim. Funciona em qualquer hospedagem de site estático gratuita (Netlify, GitHub Pages, Vercel)." },
+    { pergunta: "Posso mudar as cores?", resposta: "Sim. O bloco CONFIG permite ajustar fundo, texto e acento do seu nicho." },
+    { pergunta: "As fotos são minhas?", resposta: "O site vem com fotos de exemplo. Você substitui pelas suas próprias fotos de trabalho real." },
+    { pergunta: "Tem suporte?", resposta: "Sim. Inclui documento de edição e suporte por WhatsApp para dúvidas de publicação." },
+  ],
+};
+// ==========================================
+// FIM DA EDIÇÃO DO CLIENTE
+// ==========================================
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="portfolio-glass p-10 rounded-2xl space-y-4">
-                    <h3 class="text-xl font-bold">Interatividade 3D (Three.js)</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Desenvolvimento de modelos tridimensionais, showroom de produtos e animações interativas integradas à GPU do navegador.</p>
-                </div>
-                <div class="portfolio-glass p-10 rounded-2xl space-y-4">
-                    <h3 class="text-xl font-bold">Alta Performance & SEO</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Código limpo projetado do zero para carregar instantaneamente, alcançando as melhores pontuações de performance do Google.</p>
-                </div>
-                <div class="portfolio-glass p-10 rounded-2xl space-y-4">
-                    <h3 class="text-xl font-bold">Estratégia de Conversão</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Direcionamento visual e copywriting projetados cientificamente para guiar o usuário até a conversão em canais privados.</p>
-                </div>
-            </div>
-        </section>
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
-        <!-- SEÇÃO 3: PORTFÓLIO DE TRABALHOS -->
-        <section id="portfolio" class="py-32 px-6 md:px-12 max-w-7xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
-                <span class="text-xs font-bold tracking-[0.3em] text-blue-500 uppercase">Case Studies</span>
-                <h2 class="text-4xl md:text-5xl font-bold">Produtos Desenvolvidos</h2>
-                <p class="text-gray-400 font-light">Uma seleção de experiências projetadas para mercados de alto faturamento.</p>
-            </div>
+function formatarTel(v) {
+  return v.replace(/\D/g, '').replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{4})$/, '$1-$2');
+}
 
-            <div class="grid md:grid-cols-2 gap-12">
-                <!-- Projeto 1 -->
-                <div class="portfolio-glass p-4 rounded-3xl space-y-6">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Imobiliária" class="rounded-2xl w-full object-cover aspect-[16/10]">
-                    <div class="p-4 space-y-2">
-                        <h3 class="text-2xl font-bold">AETHER | Real Estate de Luxo</h3>
-                        <p class="text-gray-400 text-sm">Site imersivo em 3D integrado para divulgação de Penthouses de altíssimo padrão.</p>
-                    </div>
-                </div>
-                <!-- Projeto 2 -->
-                <div class="portfolio-glass p-4 rounded-3xl space-y-6">
-                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="Clinica Estética" class="rounded-2xl w-full object-cover aspect-[16/10]">
-                    <div class="p-4 space-y-2">
-                        <h3 class="text-2xl font-bold">LUMINA | Medicina Estética</h3>
-                        <p class="text-gray-400 text-sm">Plataforma clean e luxuosa focada em agendamento de consultas dermatológicas.</p>
-                    </div>
-                </div>
-                <!-- Projeto 3 -->
-                <div class="portfolio-glass p-4 rounded-3xl space-y-6">
-                    <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="Arquitetura" class="rounded-2xl w-full object-cover aspect-[16/10]">
-                    <div class="p-4 space-y-2">
-                        <h3 class="text-2xl font-bold">LINEA | Arquitetura Brutalista</h3>
-                        <p class="text-gray-400 text-sm">Portfólio interativo estruturado para apresentação de projetos arquitetônicos autorais.</p>
-                    </div>
-                </div>
-                <!-- Projeto 4 -->
-                <div class="portfolio-glass p-4 rounded-3xl space-y-6">
-                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Restaurante" class="rounded-2xl w-full object-cover aspect-[16/10]">
-                    <div class="p-4 space-y-2">
-                        <h3 class="text-2xl font-bold">L'AMBROISIE | Bistrô de Autor</h3>
-                        <p class="text-gray-400 text-sm">Experiência refinada digital para reserva e apresentação de cardápio de alta gastronomia.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+const inputTel = $('#whatsapp');
+if (inputTel) {
+  inputTel.addEventListener('input', (e) => {
+    e.target.value = formatarTel(e.target.value);
+  });
+}
 
-        <!-- SEÇÃO 4: CONTATO -->
-        <section id="contato" class="py-32 px-6 md:px-12 border-t border-white/[0.05] bg-[#06060a]">
-            <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
-                <div class="md:col-span-5 space-y-8">
-                    <span class="text-xs font-bold tracking-[0.3em] text-blue-500 uppercase">Contato</span>
-                    <h2 class="text-4xl font-bold">Vamos Construir Juntos?</h2>
-                    <p class="text-gray-400 font-light leading-relaxed">
-                        Escreva suas necessidades para receber uma estimativa ou agendar um bate-papo técnico sem compromisso.
-                    </p>
-                    <div class="space-y-4 text-sm text-gray-300 font-light">
-                        <p>📍 São Paulo, Brasil (Disponível para atendimento global remoto)</p>
-                        <p>✉️ seu-email@dominio.com</p>
-                    </div>
-                </div>
-                <div class="md:col-span-7">
-                    <form class="portfolio-glass p-10 rounded-2xl space-y-6">
-                        <input type="text" placeholder="Seu Nome" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-blue-500 focus:outline-none transition text-white">
-                        <input type="email" placeholder="Seu E-mail" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-blue-500 focus:outline-none transition text-white">
-                        <textarea placeholder="Fale brevemente sobre sua ideia ou projeto" rows="4" class="w-full px-6 py-4 bg-white/5 border border-white/10 rounded-xl focus:border-blue-500 focus:outline-none transition text-white"></textarea>
-                        <button type="submit" class="px-8 py-4 bg-white hover:bg-blue-600 hover:text-white text-black font-bold rounded-xl transition w-full text-center uppercase tracking-widest text-xs">
-                            Solicitar Orçamento
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
+/* Modelos */
+const modelosGrid = $('#modelosGrid');
+if (modelosGrid) {
+  modelosGrid.innerHTML = CONFIG.modelos.map((m, i) => `
+    <div class="card-modelo reveal" tabindex="0" role="button" aria-label="${m.nome}" style="transition-delay: ${i * 0.08}s">
+      <div class="card-imagem-wrap">
+        <img src="${m.imagem}" alt="${m.nome}" loading="lazy">
+        <span class="card-badge">${m.categoria}</span>
+      </div>
+      <div class="card-conteudo">
+        <div>
+          <h3>${m.nome}</h3>
+          <p>${m.descricao}</p>
+          <div class="card-preco">${m.preco}</div>
+        </div>
+        <a href="${m.arquivo}" class="btn btn-whatsapp" target="_blank" rel="noopener">Ver modelo</a>
+      </div>
+    </div>
+  `).join('');
+}
 
-    </main>
+/* Incluído */
+const incluidoGrid = $('#incluidoGrid');
+if (incluidoGrid) {
+  incluidoGrid.innerHTML = CONFIG.incluido.map((item, i) => `
+    <div class="item-incluido reveal" style="transition-delay: ${i * 0.08}s">
+      <span class="icone">${item.icone}</span>
+      <h4>${item.titulo}</h4>
+      <p>${item.descricao}</p>
+    </div>
+  `).join('');
+}
 
-    <!-- WhatsApp Flutuante -->
-    <a href="https://wa.me/5511999999999" target="_blank" class="fixed bottom-6 right-6 z-50 bg-[#25d366] text-white px-6 py-3.5 rounded-full shadow-2xl transition duration-300 transform hover:scale-105 flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
-        <span>Falar Conosco 💬</span>
-    </a>
+/* Depoimentos */
+const depoimentosGrid = $('#depoimentosGrid');
+if (depoimentosGrid) {
+  depoimentosGrid.innerHTML = CONFIG.depoimentos.map(d => `
+    <div class="depoimento reveal">
+      <p>“${d.texto}”</p>
+      <div class="autor">— ${d.autor}</div>
+    </div>
+  `).join('');
+}
 
-    <!-- ENGINE THREE.JS (INTERATIVIDADE 3D ABSTRACTA) -->
-    <script>
-        const container = document.getElementById('canvas-3d');
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.z = 4.5;
+/* FAQ */
+const faqGrid = $('#faqGrid');
+if (faqGrid) {
+  faqGrid.innerHTML = CONFIG.faq.map((item, i) => `
+    <div class="faq-item">
+      <button class="faq-pergunta" aria-expanded="false" aria-controls="faq-resp-${i}">
+        ${item.pergunta}
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="faq-resposta" id="faq-resp-${i}">${item.resposta}</div>
+    </div>
+  `).join('');
+  $$('.faq-pergunta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const aberto = btn.parentElement.classList.toggle('aberta');
+      btn.setAttribute('aria-expanded', aberto);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); btn.click(); }
+    });
+  });
+}
 
-        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        container.appendChild(renderer.domElement);
+/* Navegação mobile */
+const menuBtn = $('#menuBtn');
+const nav = $('#nav');
+if (menuBtn && nav) {
+  menuBtn.addEventListener('click', () => {
+    const aberto = nav.classList.toggle('aberto');
+    menuBtn.setAttribute('aria-expanded', aberto);
+  });
+  $$('#nav a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('aberto');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+}
 
-        // Objeto 3D Abstrato Metálico (Icosaedro complexo)
-        const geometry = new THREE.IcosahedronGeometry(1.2, 1);
-        const material = new THREE.MeshStandardMaterial({
-            color: 0x3b82f6,
-            roughness: 0.15,
-            metalness: 0.9,
-            wireframe: true
-        });
-        const mesh = new THREE.Mesh(geometry, material);
-        scene.add(mesh);
+/* WhatsApp helpers */
+function linkWhats(mensagem) {
+  if (!CONFIG.whatsapp) return null;
+  return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensagem)}`;
+}
 
-        // Iluminação
-        const dirLight1 = new THREE.PointLight(0x6366f1, 2, 50);
-        dirLight1.position.set(5, 5, 5);
-        scene.add(dirLight1);
+function atualizarLinksWhats() {
+  const telLimpo = CONFIG.whatsapp.replace(/\D/g, '');
+  const valido = telLimpo.length >= 10;
+  $$('.btn-whatsapp').forEach(btn => { btn.disabled = !valido; });
+  const btnHero = $('#btnHeroWhats');
+  if (btnHero && valido) btnHero.href = linkWhats('Oi, gostaria de saber mais sobre os sites modelo para profissionais.');
+  const btnFloat = $('#btnFloatWhats');
+  if (btnFloat && valido) btnFloat.href = linkWhats('Oi, gostaria de comprar um site modelo de portfólio.');
+  const btnContato = $('#linkContatoWhats');
+  if (btnContato && valido) btnContato.href = `https://wa.me/${CONFIG.whatsapp}`;
+}
+atualizarLinksWhats();
 
-        const dirLight2 = new THREE.PointLight(0xec4899, 1.5, 50);
-        dirLight2.position.set(-5, -5, 5);
-        scene.add(dirLight2);
+/* Formulário de contato */
+const form = $('#formContato');
+const msgSucesso = $('#msgSucesso');
+if (form) {
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nome = $('#nome').value.trim();
+    const whatsapp = $('#whatsapp').value.trim();
+    const interesse = $('#interesse').value;
+    const mensagem = $('#mensagem').value.trim();
 
-        const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
-        scene.add(ambientLight);
+    const texto = `Oi, ${CONFIG.nome}! Gostaria de comprar um site modelo.\nNome: ${nome}\nWhatsApp: ${whatsapp}\nModelo: ${interesse}\nMensagem: ${mensagem}`;
+    const link = linkWhats(texto);
 
-        function setResponsivePosition() {
-            if (window.innerWidth < 768) {
-                mesh.position.set(0, 0, -1);
-                mesh.scale.set(0.65, 0.65, 0.65);
-            } else {
-                mesh.position.set(1.6, 0.1, 0);
-                mesh.scale.set(1, 1, 1);
-            }
-        }
-        setResponsivePosition();
+    if (link) {
+      window.open(link, '_blank');
+      if (msgSucesso) {
+        msgSucesso.style.display = 'block';
+        setTimeout(() => { msgSucesso.style.display = 'none'; }, 4000);
+      }
+      form.reset();
+    } else {
+      alert('Telefone do WhatsApp não configurado. Edite o bloco CONFIG no arquivo.');
+    }
+  });
+}
 
-        // Rotação suave no Scroll
-        window.addEventListener('scroll', () => {
-            const scrollY = window.scrollY;
-            mesh.rotation.y = scrollY * 0.0012;
-            mesh.rotation.x = scrollY * 0.0006;
-        });
-
-        // Loop de Renderização
-        function animate() {
-            requestAnimationFrame(animate);
-            mesh.rotation.y += 0.001; // rotação contínua sutil
-            renderer.render(scene, camera);
-        }
-        animate();
-
-        // Redimensionamento Inteligente
-        window.addEventListener('resize', () => {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            setResponsivePosition();
-        });
-    </script>
+/* Intersection Observer */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visivel');
+  });
+}, { threshold: 0.1 });
+$$('.reveal').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORNO NOBRE — Pizza Delivery Premium</title>
+<meta name="description" content="Forno Nobre — Pizza delivery de alto valor. Massa fermentada 48h, molho San Marzano e entrega na sua porta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS — FORNO NOBRE ============ */
+  :root {
+    --surface: #0b0a09;
+    --surface-lift: #141210;
+    --border: #2e2a24;
+    --primary: #d64541;
+    --primary-dark: #9b3330;
+    --cream: #f4efe6;
+    --muted: #9a9184;
+    --radius: 8px;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--surface);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; }
+  a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ IMAGEM REAL LOCAL ============ */
+  .img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface-lift);
+    border: 1px solid var(--border);
+  }
+  .img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.94;
+    transition: transform 0.5s ease;
+  }
+  .img-wrap:hover img { transform: scale(1.03); }
+  .img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(11,10,9,0.35) 100%);
+    pointer-events: none;
+  }
+
+  /* ============ BOTÕES ============ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.14em;
+    font-weight: 600; padding: 14px 28px; border-radius: var(--radius);
+    border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(214,69,65,0.4); }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ============ HEADER ============ */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 0; border-bottom: 1px solid transparent;
+    background: linear-gradient(to bottom, transparent 60%, rgba(11,10,9,0.7) 100%);
+    transition: all 0.3s ease;
+  }
+  header.scrolled { background: var(--surface); border-bottom-color: var(--border); padding: 14px 0; }
+  .nav { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--cream); display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 32px; height: 32px; background: var(--primary); border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; color: #fff; font-weight: 700; }
+  .nav-links { display: none; gap: 36px; align-items: center; }
+  .nav-links a { font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.14em; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--primary); }
+  .mobile-toggle { display: block; background: none; border: none; color: var(--cream); font-size: 1.5rem; cursor: pointer; z-index: 101; }
+
+  /* ============ HERO ============ */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 100px; background: radial-gradient(60% 60% at 50% 0%, #1c1a16 0%, #0b0a09 60%); position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 60% 30%, rgba(214,69,65,0.10) 0%, transparent 55%); pointer-events: none; }
+  .hero-content { max-width: 700px; z-index: 2; }
+  .hero-kicker { font-family: var(--font-ui); letter-spacing: 0.3em; font-size: 0.75rem; color: var(--primary); margin-bottom: 16px; display: inline-block; border-bottom: 1px solid var(--primary); padding-bottom: 6px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); color: var(--cream); margin-bottom: 24px; font-weight: 700; font-style: italic; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.8; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero-visual { position: relative; z-index: 2; margin-top: 64px; opacity: 0; animation: fadeIn 1.2s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero-visual .img-wrap { width: 100%; max-width: 560px; aspect-ratio: 4/5; box-shadow: 0 40px 100px rgba(0,0,0,0.7); }
+
+  /* ============ SEÇÕES ============ */
+  section { padding: 100px 0; position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+  .section-head { text-align: center; margin-bottom: 72px; }
+  .section-kicker { font-family: var(--font-ui); letter-spacing: 0.25em; font-size: 0.7rem; color: var(--primary); margin-bottom: 12px; display: block; }
+  .section-head h2 { font-size: clamp(2rem, 3vw, 2.8rem); color: var(--cream); margin-bottom: 16px; font-weight: 600; }
+  .section-head p { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+  /* ============ SOBRE ============ */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-text h3 { font-size: 1.9rem; margin-bottom: 22px; color: var(--cream); font-weight: 600; }
+  .about-text p { color: var(--muted); margin-bottom: 18px; font-size: 1rem; line-height: 1.75; }
+  .about-image { position: relative; aspect-ratio: 4/5; box-shadow: 0 30px 70px rgba(0,0,0,0.6); }
+  .about-image .img-wrap { width: 100%; height: 100%; }
+  .badge { position: absolute; bottom: 24px; left: 24px; background: rgba(11,10,9,0.85); border: 1px solid var(--primary); color: var(--primary); font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.18em; padding: 7px 14px; border-radius: var(--radius); backdrop-filter: blur(6px); font-weight: 600; }
+
+  /* ============ CARDÁPIO ============ */
+  .menu-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 56px; flex-wrap: wrap; }
+  .filter-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.14em; padding: 7px 18px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; font-weight: 500; }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(214,69,65,0.06); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; }
+  .menu-card { background: var(--surface-lift); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: transform 0.25s ease, border-color 0.25s ease; display: flex; flex-direction: column; }
+  .menu-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+  .menu-card-img { height: 150px; border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); }
+  .cat { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--primary); margin-bottom: 8px; font-weight: 600; }
+  .menu-card h4 { font-size: 1.25rem; margin-bottom: 8px; color: var(--cream); font-weight: 600; }
+  .menu-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; }
+  .price { font-family: var(--font-display); font-size: 1.3rem; color: var(--primary); font-weight: 600; }
+  .origin { font-size: 0.75rem; color: var(--muted); font-style: italic; }
+
+  /* ============ ETAPAS (sequência real → numeração mantida) ============ */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .step { border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 26px; text-align: center; transition: border-color 0.25s ease; background: var(--surface-lift); }
+  .step:hover { border-color: var(--primary); }
+  .step-num { font-family: var(--font-display); font-size: 1.9rem; color: var(--primary); margin-bottom: 14px; font-weight: 700; }
+  .step h4 { font-size: 1rem; margin-bottom: 10px; color: var(--cream); font-weight: 600; }
+  .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ============ PEDIDO ============ */
+  .order { background: #0b0a09; border-top: 1px solid var(--border); }
+  .order-wrap { max-width: 620px; margin: 0 auto; text-align: center; }
+  .order h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin-bottom: 14px; color: var(--cream); font-weight: 600; }
+  .order p { color: var(--muted); margin-bottom: 36px; font-size: 1rem; line-height: 1.7; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { text-align: left; }
+  .form-group label { display: block; font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 9px; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--cream); padding: 13px 16px; border-radius: var(--radius); font-family: inherit; font-size: 0.9rem; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+  .full { grid-column: 1 / -1; }
+  .btn-order { width: 100%; padding: 16px; font-size: 0.85rem; }
+
+  /* ============ RODAPÉ ============ */
+  footer { border-top: 1px solid var(--border); padding: 64px 0 36px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; margin-bottom: 48px; }
+  .foot-brand .logo { margin-bottom: 14px; }
+  .foot-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+  .foot-col h5 { font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.18em; color: var(--cream); margin-bottom: 22px; font-weight: 600; }
+  .foot-col a, .foot-col div { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 13px; font-family: var(--font-ui); transition: color 0.2s; }
+  .foot-col a:hover { color: var(--primary); }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
+
+  /* ============ MODAL ============ */
+  .modal { display: none; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; background: rgba(11,10,9,0.8); padding: 24px; }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--surface-lift); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; max-width: 520px; width: 100%; position: relative; transform: scale(0.96); transition: transform 0.3s ease; }
+  .modal.open .modal-box { transform: scale(1); }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+  .modal h3 { font-size: 1.6rem; margin-bottom: 10px; color: var(--cream); font-family: var(--font-display); font-weight: 600; }
+  .modal p { color: var(--muted); margin-bottom: 26px; font-size: 0.9rem; line-height: 1.6; }
+  .divider { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  /* ============ VOLTAR AO TOPO ============ */
+  #topBtn { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 999; font-size: 1.2rem; }
+  #topBtn.show { opacity: 1; pointer-events: auto; }
+
+  /* ============ RESPONSIVO ============ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .steps { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .hero { padding-top: 120px; }
+    .hero-visual { margin-top: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-visual { animation: none; opacity: 1; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="nav">
+    <div class="logo" onclick="location.hash='#inicio'">
+      <div class="logo-mark">F</div>
+      FORNO NOBRE
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#pedido">Pedido</a>
+    </nav>
+    <a href="#pedido" class="btn btn-primary">Pedir Agora</a>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="hero-kicker">Pizza Delivery Premium</span>
+    <h1>Massa fermentada 48h.<br>Molho San Marzano.<br>Entrega na sua porta.</h1>
+    <p>Pizzas artesanais com fermentação longa, bordas arejadas e forno a lenha a mais de 400°C. A experiência da pizzaria entregue onde você estiver.</p>
+    <div class="hero-actions">
+      <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+      <a href="#pedido" class="btn btn-ghost">Fazer Pedido</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="img-wrap">
+      <img src="assets/img/pizza_hero.jpg" alt="Pizza Margherita recém-assada em tábua de madeira">
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Sobre a casa</span>
+      <h2>O forno que vale a pena esperar</h2>
+      <p>Fermentação fria de 48 horas, bordas arejadas e forno a lenha a mais de 400°C por apenas 90 segundos.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Massa de 48 horas</h3>
+        <p>Nossa massa passa por fermentação fria de 48 horas, resultando em bordas arejadas, fáceis de digerir e com sabor profundo.</p>
+        <p>Usamos molho de tomate San Marzano, mussarela de búfala, manjericão fresco e embutidos artesanais selecionados a dedo.</p>
+      </div>
+      <div class="about-image">
+        <div class="img-wrap">
+          <img src="assets/img/pizza_sobre.jpg" alt="Forno a lenha com pizza sendo retirada">
+        </div>
+        <div class="badge">Fermentação 48h</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-surface-lift" id="cardapio">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Cardápio</span>
+      <h2>Nossas pizzas</h2>
+      <p>Tamanho único (30 cm), entrega em até 45 minutos.</p>
+    </div>
+
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="todos">Todas</button>
+      <button class="filter-btn" data-filter="classicas">Clássicas</button>
+      <button class="filter-btn" data-filter="especiais">Especiais</button>
+      <button class="filter-btn" data-filter="doces">Doces</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <article class="menu-card" data-cat="classicas">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_margherita.jpg" alt="Pizza Margherita"></div></div>
+        <span class="cat">Clássica</span>
+        <h4>Margherita</h4>
+        <p class="menu-desc">Molho San Marzano, mussarela de búfala, manjericão fresco e azeite extra virgem.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 1 a 2</span><span class="price">R$ 42,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="classicas">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_pepperoni.jpg" alt="Pizza Pepperoni"></div></div>
+        <span class="cat">Clássica</span>
+        <h4>Pepperoni</h4>
+        <p class="menu-desc">Molho de tomate, mussarela, pepperoni artesanal e orégãos.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 1 a 2</span><span class="price">R$ 48,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="especiais">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_quatro.jpg" alt="Pizza Quatro Queijos"></div></div>
+        <span class="cat">Especial</span>
+        <h4>Quatro Queijos</h4>
+        <p class="menu-desc">Mussarela, gorgonzola, parmesão e provolone com toque de mel trufado.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 1 a 2</span><span class="price">R$ 54,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="especiais">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_calabresa.jpg" alt="Pizza Calabresa"></div></div>
+        <span class="cat">Especial</span>
+        <h4>Nobre Calabresa</h4>
+        <p class="menu-desc">Calabresa defumada, cebola roxa, mussarela e pimenta calabresa.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 1 a 2</span><span class="price">R$ 49,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="doces">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_nutella.jpg" alt="Pizza Doce Nutella"></div></div>
+        <span class="cat">Doce</span>
+        <h4>Nutella &amp; Morango</h4>
+        <p class="menu-desc">Base de Nutella, morangos frescos, raspas de chocolate branco e avelãs torradas.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 2</span><span class="price">R$ 52,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="doces">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/pizza_romeu.jpg" alt="Pizza Romeu e Julieta"></div></div>
+        <span class="cat">Doce</span>
+        <h4>Romeu &amp; Julieta</h4>
+        <p class="menu-desc">Queijo minas, goiabada cascão e canela em pó. Sobremesa que vira refeição.</p>
+        <div class="price-row"><span class="origin">30 cm · serve 2</span><span class="price">R$ 46,00</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="etapas">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Delivery</span>
+      <h2>Do forno à sua mesa</h2>
+      <p>Entrega rápida, embalagem térmica e pizza ainda quente.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Escolha</h4>
+        <p>Monte seu pedido no cardápio ou ligue para nossa central.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Prepare</h4>
+        <p>Massa esticada na hora e forno a lenha a 400°C.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Entregue</h4>
+        <p>Embalagem térmica que conserva o calor e a crocância.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="pedido">
+  <div class="container">
+    <div class="order-wrap">
+      <h2>Faça seu pedido</h2>
+      <p>Preencha abaixo que confirmamos por telefone ou WhatsApp em poucos minutos.</p>
+      <form id="orderForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" required placeholder="João Silva">
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" required placeholder="(11) 99999-9999">
+        </div>
+        <div class="form-group full">
+          <label>Endereço de entrega</label>
+          <input type="text" required placeholder="Rua, número, bairro, CEP">
+        </div>
+        <div class="form-group">
+          <label>Pagamento</label>
+          <select required>
+            <option value="">Selecione</option>
+            <option>Cartão de crédito</option>
+            <option>Cartão de débito</option>
+            <option>Pix</option>
+            <option>Dinheiro</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Observações do pedido</label>
+          <textarea rows="3" placeholder="Borda recheada, sem cebola, ponto da carne..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-order">Enviar Pedido</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <div class="logo-mark">F</div>
+          FORNO NOBRE
+        </div>
+        <p>Pizza delivery premium com massa fermentada 48h, forno a lenha e ingredientes nobres.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Cardápio</h5>
+        <a href="#cardapio">Clássicas</a>
+        <a href="#cardapio">Especiais</a>
+        <a href="#cardapio">Doces</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <div>Rua das Flores, 142 · Centro</div>
+        <div>(11) 99999-9999</div>
+        <div>contato@fornonobre.pizza</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Forno Nobre Pizza Delivery</span>
+      <span>Todos os direitos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" aria-label="Voltar ao topo">↑</button>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeConfirm">×</button>
+    <h3 id="modalTitle">Pedido recebido</h3>
+    <p id="modalMsg">Seu pedido foi anotado. Nossa equipe entrará em contato para confirmar endereço e forma de pagamento.</p>
+    <hr class="divider">
+    <button id="okConfirm" class="btn btn-primary" style="width:100%;">Entendido</button>
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('header');
+  const topBtn = document.getElementById('topBtn');
+  window.onscroll = () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+    topBtn.classList.toggle('show', window.scrollY > 400);
+  };
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const toggle = document.getElementById('mobileToggle');
+  const links = document.getElementById('navLinks');
+  toggle.onclick = () => {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--surface)';
+    links.style.padding = '24px';
+    links.style.borderTop = '1px solid var(--border)';
+    links.style.gap = '20px';
+  };
+
+  const filters = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.menu-card');
+  filters.forEach(btn => {
+    btn.onclick = () => {
+      filters.forEach(b => { b.classList.remove('active'); b.style.borderColor = 'var(--border)'; b.style.color = 'var(--muted)'; });
+      btn.classList.add('active');
+      btn.style.borderColor = 'var(--primary)';
+      btn.style.color = 'var(--primary)';
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (f === 'todos' || f === 'todas' || card.dataset.cat === f) ? 'block' : 'none';
+      });
+    };
+  });
+
+  const form = document.getElementById('orderForm');
+  const modal = document.getElementById('confirmModal');
+  const closeConfirm = document.getElementById('closeConfirm');
+  const okConfirm = document.getElementById('okConfirm');
+  const openModal = (t, m) => { document.getElementById('modalTitle').textContent = t; document.getElementById('modalMsg').textContent = m; modal.classList.add('open'); };
+  const closeModal = () => modal.classList.remove('open');
+  form.onsubmit = (e) => { e.preventDefault(); openModal('Pedido recebido', 'Seu pedido foi anotado. Nossa equipe entrará em contato para confirmar endereço e forma de pagamento.'); form.reset(); };
+  closeConfirm.onclick = closeModal;
+  okConfirm.onclick = closeModal;
+  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+</script>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÁUREO — Cafeteria de Especialidade</title>
+<meta name="description" content="ÁUREO — Cafeteria de alto valor. Grãos raros, extração manual e atendimento exclusivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS — ÁUREO ============ */
+  :root {
+    --surface: #0a0a08;
+    --surface-lift: #14120c;
+    --border: #2a261e;
+    --primary: #c9a227;
+    --primary-dark: #8a731a;
+    --cream: #f5f1e8;
+    --muted: #8a8476;
+    --radius: 8px;
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-ui: 'Inter', Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--surface);
+    color: var(--cream);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 1.15; }
+  a { color: inherit; text-decoration: none; transition: color 0.2s ease; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ IMAGEM REAL LOCAL ============ */
+  .img-wrap {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--surface-lift);
+    border: 1px solid var(--border);
+  }
+  .img-wrap img {
+    width: 100%; height: 100%; object-fit: cover; opacity: 0.94;
+    transition: transform 0.5s ease;
+  }
+  .img-wrap:hover img { transform: scale(1.03); }
+  .img-wrap::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10,10,8,0.35) 100%);
+    pointer-events: none;
+  }
+
+  /* ============ BOTÕES ============ */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.14em;
+    font-weight: 600; padding: 14px 28px; border-radius: var(--radius);
+    border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-primary { background: var(--primary); color: #0a0a08; }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(201,162,39,0.35); }
+  .btn-ghost { background: transparent; color: var(--cream); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* ============ HEADER ============ */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 0; border-bottom: 1px solid transparent;
+    background: linear-gradient(to bottom, transparent 60%, rgba(10,10,8,0.7) 100%);
+    transition: all 0.3s ease;
+  }
+  header.scrolled { background: var(--surface); border-bottom-color: var(--border); padding: 14px 0; }
+  .nav { max-width: 1100px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
+  .logo { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; color: var(--cream); display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 32px; height: 32px; border: 2px solid var(--primary); border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; color: var(--primary); font-weight: 700; }
+  .nav-links { display: none; gap: 36px; align-items: center; }
+  .nav-links a { font-family: var(--font-ui); font-size: 0.8rem; letter-spacing: 0.14em; color: var(--muted); font-weight: 500; }
+  .nav-links a:hover { color: var(--primary); }
+  .mobile-toggle { display: block; background: none; border: none; color: var(--cream); font-size: 1.5rem; cursor: pointer; z-index: 101; }
+
+  /* ============ HERO ============ */
+  .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 100px; background: radial-gradient(60% 60% at 50% 0%, #1a1812 0%, #0a0a08 60%); position: relative; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 70% 30%, rgba(201,162,39,0.10) 0%, transparent 55%); pointer-events: none; }
+  .hero-content { max-width: 700px; z-index: 2; }
+  .hero-kicker { font-family: var(--font-ui); letter-spacing: 0.3em; font-size: 0.75rem; color: var(--primary); margin-bottom: 16px; display: inline-block; border-bottom: 1px solid var(--primary); padding-bottom: 6px; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); color: var(--cream); margin-bottom: 24px; font-weight: 700; font-style: italic; }
+  .hero p { font-size: 1.1rem; color: var(--muted); max-width: 520px; margin: 0 auto 32px; line-height: 1.8; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero-visual { position: relative; z-index: 2; margin-top: 64px; opacity: 0; animation: fadeIn 1.2s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; } }
+  .hero-visual .img-wrap { width: 100%; max-width: 560px; aspect-ratio: 4/5; box-shadow: 0 40px 100px rgba(0,0,0,0.7); }
+
+  /* ============ SEÇÕES ============ */
+  section { padding: 100px 0; position: relative; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+  .section-head { text-align: center; margin-bottom: 72px; }
+  .section-kicker { font-family: var(--font-ui); letter-spacing: 0.25em; font-size: 0.7rem; color: var(--primary); margin-bottom: 12px; display: block; }
+  .section-head h2 { font-size: clamp(2rem, 3vw, 2.8rem); color: var(--cream); margin-bottom: 16px; font-weight: 600; }
+  .section-head p { color: var(--muted); font-size: 1rem; max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+  /* ============ SOBRE ============ */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-text h3 { font-size: 1.9rem; margin-bottom: 22px; color: var(--cream); font-weight: 600; }
+  .about-text p { color: var(--muted); margin-bottom: 18px; font-size: 1rem; line-height: 1.75; }
+  .about-image { position: relative; aspect-ratio: 4/5; box-shadow: 0 30px 70px rgba(0,0,0,0.6); }
+  .about-image .img-wrap { width: 100%; height: 100%; }
+  .badge { position: absolute; bottom: 24px; left: 24px; background: rgba(10,10,8,0.85); border: 1px solid var(--primary); color: var(--primary); font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.18em; padding: 7px 14px; border-radius: var(--radius); backdrop-filter: blur(6px); font-weight: 600; }
+
+  /* ============ CARDÁPIO ============ */
+  .menu-filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 56px; flex-wrap: wrap; }
+  .filter-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.14em; padding: 7px 18px; border-radius: 999px; cursor: pointer; transition: all 0.25s ease; font-weight: 500; }
+  .filter-btn.active, .filter-btn:hover { border-color: var(--primary); color: var(--primary); background: rgba(201,162,39,0.06); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 36px; }
+  .menu-card { background: var(--surface-lift); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; transition: transform 0.25s ease, border-color 0.25s ease; display: flex; flex-direction: column; }
+  .menu-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+  .menu-card-img { height: 150px; border-radius: var(--radius); overflow: hidden; margin-bottom: 14px; border: 1px solid var(--border); }
+  .cat { font-family: var(--font-ui); font-size: 0.65rem; letter-spacing: 0.18em; color: var(--primary); margin-bottom: 8px; font-weight: 600; }
+  .menu-card h4 { font-size: 1.25rem; margin-bottom: 8px; color: var(--cream); font-weight: 600; }
+  .menu-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; line-height: 1.6; }
+  .price-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: auto; }
+  .price { font-family: var(--font-display); font-size: 1.3rem; color: var(--primary); font-weight: 600; }
+  .origin { font-size: 0.75rem; color: var(--muted); font-style: italic; }
+
+  /* ============ PILARES (valores, não sequência → sem numeração) ============ */
+  .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .pillar { border: 1px solid var(--border); border-radius: var(--radius); padding: 36px 26px; text-align: center; transition: border-color 0.25s ease; background: var(--surface-lift); }
+  .pillar:hover { border-color: var(--primary); }
+  .pillar h4 { font-size: 1rem; margin-bottom: 10px; color: var(--cream); font-weight: 600; }
+  .pillar p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ============ RESERVA ============ */
+  .reserve { background: #0a0a08; border-top: 1px solid var(--border); }
+  .reserve-wrap { max-width: 620px; margin: 0 auto; text-align: center; }
+  .reserve h2 { font-size: clamp(2rem, 3vw, 2.6rem); margin-bottom: 14px; color: var(--cream); font-weight: 600; }
+  .reserve p { color: var(--muted); margin-bottom: 36px; font-size: 1rem; line-height: 1.7; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .form-group { text-align: left; }
+  .form-group label { display: block; font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 9px; font-weight: 500; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; background: var(--surface); border: 1px solid var(--border); color: var(--cream); padding: 13px 16px; border-radius: var(--radius); font-family: inherit; font-size: 0.9rem; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); }
+  .full { grid-column: 1 / -1; }
+  .btn-reserve { width: 100%; padding: 16px; font-size: 0.85rem; }
+
+  /* ============ RODAPÉ ============ */
+  footer { border-top: 1px solid var(--border); padding: 64px 0 36px; }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 56px; margin-bottom: 48px; }
+  .foot-brand .logo { margin-bottom: 14px; }
+  .foot-brand p { color: var(--muted); font-size: 0.85rem; line-height: 1.8; max-width: 280px; }
+  .foot-col h5 { font-family: var(--font-ui); font-size: 0.7rem; letter-spacing: 0.18em; color: var(--cream); margin-bottom: 22px; font-weight: 600; }
+  .foot-col a, .foot-col div { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 13px; font-family: var(--font-ui); transition: color 0.2s; }
+  .foot-col a:hover { color: var(--primary); }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
+
+  /* ============ MODAL ============ */
+  .modal { display: none; position: fixed; inset: 0; z-index: 1000; align-items: center; justify-content: center; background: rgba(10,10,8,0.8); padding: 24px; }
+  .modal.open { display: flex; }
+  .modal-box { background: var(--surface-lift); border: 1px solid var(--border); border-radius: var(--radius); padding: 40px; max-width: 520px; width: 100%; position: relative; transform: scale(0.96); transition: transform 0.3s ease; }
+  .modal.open .modal-box { transform: scale(1); }
+  .modal-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+  .modal h3 { font-size: 1.6rem; margin-bottom: 10px; color: var(--cream); font-family: var(--font-display); font-weight: 600; }
+  .modal p { color: var(--muted); margin-bottom: 26px; font-size: 0.9rem; line-height: 1.6; }
+  .divider { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+
+  /* ============ VOLTAR AO TOPO ============ */
+  #topBtn { position: fixed; right: 24px; bottom: 24px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); color: #0a0a08; display: grid; place-items: center; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 999; font-size: 1.2rem; }
+  #topBtn.show { opacity: 1; pointer-events: auto; }
+
+  /* ============ RESPONSIVO ============ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .pillars { grid-template-columns: 1fr; }
+    .foot-grid { grid-template-columns: 1fr; gap: 40px; }
+    .form-grid { grid-template-columns: 1fr; }
+    section { padding: 80px 0; }
+    .hero { padding-top: 120px; }
+    .hero-visual { margin-top: 48px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-visual { animation: none; opacity: 1; }
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="nav">
+    <div class="logo" onclick="location.hash='#inicio'">
+      <div class="logo-mark">A</div>
+      ÁUREO
+    </div>
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre">Sobre</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#reserva">Reserva</a>
+    </nav>
+    <a href="#reserva" class="btn btn-primary">Reservar</a>
+    <button class="mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <span class="hero-kicker">Café de Alto Valor</span>
+    <h1>Grãos raros.<br>Extração manual.<br>Momentos que valem.</h1>
+    <p>Selecionamos microlotes acima de 85 pontos na escala SCA. Torra em micro-lotes e preparo por métodos manuais — V60, Aeropress, Chemex e sifão — para quem busca mais do que uma xícara.</p>
+    <div class="hero-actions">
+      <a href="#cardapio" class="btn btn-primary">Ver Cardápio</a>
+      <a href="#reserva" class="btn btn-ghost">Fazer Reserva</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="img-wrap">
+      <img src="assets/img/cafe_hero.jpg" alt="Preparo manual de café em método V60">
+    </div>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Sobre a casa</span>
+      <h2>Onde o café tem valor</h2>
+      <p>Grãos de procedência, colheita seletiva manual e preparo respeitando temperatura, moagem e tempo de cada lote.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Grãos de procedência</h3>
+        <p>Trabalhamos exclusivamente com cafés especiais acima de 85 pontos na escala SCA, provenientes de fazendas com práticas sustentáveis e colheita seletiva manual.</p>
+        <p>Cada safra é degustada por nosso Q-grader antes de entrar no cardápio. A rastreabilidade do grão à xícara é parte do nosso compromisso com você.</p>
+      </div>
+      <div class="about-image">
+        <div class="img-wrap">
+          <img src="assets/img/cafe_sobre.jpg" alt="Grãos de café especial em taça">
+        </div>
+        <div class="badge">SCA 85+ pontos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Cardápio</span>
+      <h2>Preparos assinados</h2>
+      <p>Espresso, filtros manuais e bebidas exclusivas de microlote.</p>
+    </div>
+
+    <div class="menu-filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="espresso">Espresso</button>
+      <button class="filter-btn" data-filter="filtro">Filtro Manual</button>
+      <button class="filter-btn" data-filter="gelado">Gelados</button>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <article class="menu-card" data-cat="espresso">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_espresso.jpg" alt="Espresso Duplo"></div></div>
+        <span class="cat">Espresso</span>
+        <h4>Espresso Duplo</h4>
+        <p class="menu-desc">Extração clássica de microlote, corpo denso e finalização prolongada.</p>
+        <div class="price-row"><span class="origin">Sul de Minas · 87 pts</span><span class="price">R$ 14,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="espresso">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_ristretto.jpg" alt="Ristretto"></div></div>
+        <span class="cat">Espresso</span>
+        <h4>Ristretto</h4>
+        <p class="menu-desc">Extração curta e concentrada, destacando acidez cítrica e doçura natural.</p>
+        <div class="price-row"><span class="origin">Bahia · 86 pts</span><span class="price">R$ 14,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="filtro">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_v60.jpg" alt="V60"></div></div>
+        <span class="cat">Filtro Manual</span>
+        <h4>V60</h4>
+        <p class="menu-desc">Extração limpa e delicada, ideal para destacar notas florais e frutadas.</p>
+        <div class="price-row"><span class="origin">Etiópia Yirgacheffe · 89 pts</span><span class="price">R$ 22,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="filtro">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_chemex.jpg" alt="Chemex"></div></div>
+        <span class="cat">Filtro Manual</span>
+        <h4>Chemex</h4>
+        <p class="menu-desc">Corpo sedoso e perfil equilibrado, servido em jarra exclusiva.</p>
+        <div class="price-row"><span class="origin">Colômbia Huila · 88 pts</span><span class="price">R$ 26,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="gelado">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_coldbrew.jpg" alt="Cold Brew"></div></div>
+        <span class="cat">Gelados</span>
+        <h4>Cold Brew</h4>
+        <p class="menu-desc">Extração a frio por 18 horas. Servido com gelo puro e toque de casca de laranja.</p>
+        <div class="price-row"><span class="origin">Quênia AA · 87 pts</span><span class="price">R$ 18,00</span></div>
+      </article>
+      <article class="menu-card" data-cat="gelado">
+        <div class="menu-card-img"><div class="img-wrap"><img src="assets/img/cafe_affogato.jpg" alt="Affogato"></div></div>
+        <span class="cat">Gelados</span>
+        <h4>Affogato ÁUREO</h4>
+        <p class="menu-desc">Espresso quente sobre sorvete de baunilha artesanal e amêndoas tostadas.</p>
+        <div class="price-row"><span class="origin">Blend da casa · 86 pts</span><span class="price">R$ 24,00</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pilares">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-kicker">Experiência</span>
+      <h2>Três pilares</h2>
+      <p>O que define o atendimento na ÁUREO.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <h4>Rastreabilidade</h4>
+        <p>Sabemos a fazenda, o produtor e a altitude de cada grão que entra na nossa torra.</p>
+      </div>
+      <div class="pillar">
+        <h4>Extração Manual</h4>
+        <p>Temperatura, moagem e tempo ajustados por lote, preparados na sua frente.</p>
+      </div>
+      <div class="pillar">
+        <h4>Atendimento Exclusivo</h4>
+        <p>Mesas limitadas, horários por reserva e um barista dedicado ao seu preparo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reserve" id="reserva">
+  <div class="container">
+    <div class="reserve-wrap">
+      <h2>Reserve sua mesa</h2>
+      <p>Mesas limitadas. Recomendamos reserva com antecedência para horários de pico.</p>
+      <form id="orderForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" required placeholder="João Silva">
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" required placeholder="joao@email.com">
+        </div>
+        <div class="form-group full">
+          <label>Data e horário</label>
+          <input type="datetime-local" required>
+        </div>
+        <div class="form-group">
+          <label>Pessoas</label>
+          <select required>
+            <option value="">Selecione</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Observações</label>
+          <textarea rows="3" placeholder="Restrições, ocasião especial..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-reserve">Solicitar Reserva</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <div class="logo-mark">A</div>
+          ÁUREO
+        </div>
+        <p>Cafeteria de especialidade dedicada a grãos de microlote, extração manual e atendimento exclusivo.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Cardápio</h5>
+        <a href="#cardapio">Espresso</a>
+        <a href="#cardapio">Filtro Manual</a>
+        <a href="#cardapio">Bebidas Geladas</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contato</h5>
+        <div>Rua das Flores, 142 · Centro</div>
+        <div>(11) 99999-9999</div>
+        <div>contato@aureo.cafe</div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>ÁUREO Cafeteria Especializada</span>
+      <span>Todos os direitos reservados</span>
+    </div>
+  </div>
+</footer>
+
+<button id="topBtn" aria-label="Voltar ao topo">↑</button>
+
+<div class="modal" id="confirmModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeConfirm">×</button>
+    <h3 id="modalTitle">Reserva solicitada</h3>
+    <p id="modalMsg">Recebemos sua solicitação. Nossa equipe entrará em contato para confirmar data e horário.</p>
+    <hr class="divider">
+    <button id="okConfirm" class="btn btn-primary" style="width:100%;">Entendido</button>
+  </div>
+</div>
+
+<script>
+  const header = document.getElementById('header');
+  const topBtn = document.getElementById('topBtn');
+  window.onscroll = () => {
+    if (header) header.classList.toggle('scrolled', window.scrollY > 40);
+    topBtn.classList.toggle('show', window.scrollY > 400);
+  };
+  topBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const toggle = document.getElementById('mobileToggle');
+  const links = document.getElementById('navLinks');
+  toggle.onclick = () => {
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'absolute';
+    links.style.top = '100%';
+    links.style.left = '0';
+    links.style.right = '0';
+    links.style.background = 'var(--surface)';
+    links.style.padding = '24px';
+    links.style.borderTop = '1px solid var(--border)';
+    links.style.gap = '20px';
+  };
+
+  const filters = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.menu-card');
+  filters.forEach(btn => {
+    btn.onclick = () => {
+      filters.forEach(b => { b.classList.remove('active'); b.style.borderColor = 'var(--border)'; b.style.color = 'var(--muted)'; });
+      btn.classList.add('active');
+      btn.style.borderColor = 'var(--primary)';
+      btn.style.color = 'var(--primary)';
+      const f = btn.dataset.filter;
+      cards.forEach(card => {
+        card.style.display = (f === 'todos' || card.dataset.cat === f) ? 'block' : 'none';
+      });
+    };
+  });
+
+  const form = document.getElementById('orderForm');
+  const modal = document.getElementById('confirmModal');
+  const closeConfirm = document.getElementById('closeConfirm');
+  const okConfirm = document.getElementById('okConfirm');
+  const openModal = (t, m) => { document.getElementById('modalTitle').textContent = t; document.getElementById('modalMsg').textContent = m; modal.classList.add('open'); };
+  const closeModal = () => modal.classList.remove('open');
+  form.onsubmit = (e) => { e.preventDefault(); openModal('Reserva solicitada', 'Recebemos sua solicitação. Nossa equipe entrará em contato para confirmar data e horário.'); form.reset(); };
+  closeConfirm.onclick = closeModal;
+  okConfirm.onclick = closeModal;
+  modal.onclick = (e) => { if (e.target === modal) closeModal(); };
+</script>
+</body>
+</html>
